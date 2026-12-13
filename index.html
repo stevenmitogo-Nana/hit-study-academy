@@ -781,6 +781,138 @@ VIEWS.grown=()=>{_grown();const v=$('v');if(!v.innerHTML.includes('🔢 Maths'))
  <p class="sub">💡 Tip: 15 minutes a day beats 2 hours once a week. Ask him to teach you today’s word of the day!</p>
  <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="bbsw" ${st.bb===false?'':'checked'}> Brain breaks every 20 minutes</label></section>`);
  const sw=$('bbsw');if(sw)sw.onchange=()=>{st.bb=sw.checked;save()}};
+/* ===== FRIENDS & ONLINE SAFETY ===== */
+st.soc=st.soc||{};
+// lesson: [id, emoji, title, group, pages[[emoji,text]], check[[q,[opts],answer,why]]]
+const SOC=[
+['hello','👋','How to make a new friend','f',[
+ ['😊','Making friends is a skill – like riding a bike, it gets easier the more you practise!'],
+ ['👋','Step 1: Smile and say hi. A smile tells people you are friendly.'],
+ ['🙋','Step 2: Say your name and ask theirs. “Hi, I’m Elijah. What’s your name?”'],
+ ['🤔','Step 3: Ask a question. “What games do you like?” “Do you like football?” People love talking about what they like.'],
+ ['👂','Step 4: Listen to the answer and look at them. Good friends are good listeners.'],
+ ['⚽','Step 5: Find something you both like and invite them: “Do you want to play with me?”'],
+ ['💡','If they say no, that’s OK! It doesn’t mean something is wrong with you. Try again another day or ask someone else.']],
+ [['What is a good first thing to do?',['Smile and say hi','Shout at them','Walk away'],'Smile and say hi','A smile shows you are friendly.'],
+  ['Which is a good question to ask a new friend?',['What games do you like?','Why are you so short?','Give me your snack'],'What games do you like?','Ask about things they like.'],
+  ['Someone says no to playing. What should you do?',['It’s OK – ask someone else or try another day','Get angry','Never try again'],'It’s OK – ask someone else or try another day','Everyone hears no sometimes. Keep trying!']]],
+['goodfriend','🤝','Being a good friend','f',[
+ ['🤝','A good friend makes others feel happy and safe.'],
+ ['🔄','Take turns and share. Let your friend choose the game sometimes.'],
+ ['💬','Say kind things: “Good try!” “I like your drawing!”'],
+ ['👂','Listen when your friend is talking – don’t interrupt.'],
+ ['🤞','Keep your promises. If you say you’ll play later, do it.'],
+ ['🙌','Stick up for your friends and include people who are on their own.']],
+ [['Your friend wants to play a different game. What does a good friend do?',['Take turns choosing','Always choose yourself','Go home'],'Take turns choosing','Taking turns is fair.'],
+  ['Your friend’s drawing is not very good. What can you say?',['I like the colours you used!','That’s rubbish','Mine is better'],'I like the colours you used!','Find something kind and true to say.'],
+  ['You see a child alone in the playground. What could you do?',['Ask them to join in','Laugh at them','Ignore them'],'Ask them to join in','Including others is what great friends do.']]],
+['joinin','🎯','Joining a game','f',[
+ ['👀','First, watch the game for a little while to learn the rules.'],
+ ['🙋','Wait for a good moment – like the end of a round – then ask: “Can I play too?”'],
+ ['✅','If they say yes, follow their rules and have fun.'],
+ ['🙂','If they say no, say “OK, maybe next time” and find another game. Staying calm makes people want to play with you next time.']],
+ [['What should you do first?',['Watch the game for a bit','Grab the ball','Change the rules'],'Watch the game for a bit','Watching helps you learn the rules.'],
+  ['What is a good way to ask?',['Can I play too?','I’m playing now!','Give me a turn or else'],'Can I play too?','Ask politely.']]],
+['fallout','🌧️','When friends fall out','f',[
+ ['😤','Sometimes friends argue. That’s normal – even best friends do it!'],
+ ['🧘','First calm down. Take 3 deep breaths or walk away for a minute.'],
+ ['🗣️','Then talk using “I feel…”: “I feel sad when you don’t let me play.”'],
+ ['👂','Listen to how they feel too.'],
+ ['🙏','Say sorry if you did something wrong – and mean it. Saying sorry is brave, not weak.'],
+ ['🤗','Forgive and move on. Real friends make up.']],
+ [['You feel very angry with a friend. What first?',['Calm down with deep breaths','Hit them','Shout mean words'],'Calm down with deep breaths','Calm first, then talk.'],
+  ['Which is an “I feel” sentence?',['I feel sad when you leave me out','You are horrible','Go away'],'I feel sad when you leave me out','It explains your feelings without being mean.'],
+  ['Saying sorry is…',['Brave','Weak','Silly'],'Brave','It takes courage to say sorry.']]],
+['bully','🛑','Bullying – what to do','f',[
+ ['🛑','Bullying is when someone hurts or upsets someone on purpose, again and again. It can be hitting, name-calling, leaving out, or mean messages online.'],
+ ['🙅','It is NEVER your fault if you are bullied.'],
+ ['🗣️','Tell a trusted grown-up: Dad, Mum, your teacher. Keep telling until it stops.'],
+ ['🚶','Don’t fight back. Say “Stop, I don’t like it!” in a strong voice and walk away.'],
+ ['👫','Stay near friends and grown-ups.'],
+ ['🦸','Be an UPSTANDER: if you see someone being bullied, don’t join in or laugh – help them and tell a grown-up.']],
+ [['If someone is bullying you, it is…',['Never your fault','Your fault','A secret to keep'],'Never your fault','Bullying is always the bully’s choice.'],
+  ['What should you do?',['Tell a trusted grown-up','Keep it a secret','Bully them back'],'Tell a trusted grown-up','Grown-ups can make it stop.'],
+  ['You see someone being picked on. An upstander…',['Helps them and tells a grown-up','Laughs','Walks away and says nothing'],'Helps them and tells a grown-up','Upstanders are heroes!']]],
+['smart','🛡️','SMART rules online','o',[
+ ['🛡️','The internet is great for learning and games. These 5 SMART rules keep you safe.'],
+ ['🔒','S – SAFE: Keep your personal information private: your full name, address, school, phone number, passwords and photos.'],
+ ['🚫','M – MEET: Never meet up with someone you only know online. People online might not be who they say.'],
+ ['📩','A – ACCEPTING: Don’t open messages, files or links from people you don’t know. They can have viruses or nasty things.'],
+ ['🤔','R – RELIABLE: Not everything online is true. Check with a grown-up or a trusted website.'],
+ ['🗣️','T – TELL: Tell a trusted grown-up if anything online makes you feel worried, scared or uncomfortable. You will NOT be in trouble.']],
+ [['What does the S in SMART mean?',['Keep personal information safe','Share everything','Stay up late'],'Keep personal information safe','Your address, school and passwords stay private.'],
+  ['Someone online asks to meet you in the park. What do you do?',['Say no and tell a grown-up','Go alone','Go and bring a friend'],'Say no and tell a grown-up','Never meet someone you only know online.'],
+  ['Is everything on the internet true?',['No – check with a grown-up','Yes, always','Only videos'],'No – check with a grown-up','Lots of things online are made up.'],
+  ['Something online makes you feel scared. What do you do?',['Tell a trusted grown-up','Keep it secret','Keep watching'],'Tell a trusted grown-up','You will not be in trouble for telling.']]],
+['spot','🚩','Spotting bad things online','o',[
+ ['🚩','Some people online try to trick children. Learn the RED FLAGS so you can spot them!'],
+ ['🤫','🚩 Someone asks you to keep a secret from your mum or dad. Good friends never ask that.'],
+ ['📸','🚩 Someone asks for photos of you, where you live, or what school you go to.'],
+ ['🎁','🚩 Someone offers you free gifts, game coins or prizes. “You’ve won!” messages are usually tricks.'],
+ ['💬','🚩 Someone wants to move to a private chat or a different app.'],
+ ['😟','🚩 Something makes your tummy feel funny or worried – trust that feeling!'],
+ ['📵','What to do: STOP, don’t reply, close it, and TELL a grown-up. You can also block and report.']],
+ [['A player says “Don’t tell your parents about our chats.” This is…',['A red flag – tell a grown-up','Fine','A nice secret'],'A red flag – tell a grown-up','Safe people never ask you to hide things from your parents.'],
+  ['A message says “You won a free tablet! Click here!” What do you do?',['Don’t click – tell a grown-up','Click fast!','Send your address'],'Don’t click – tell a grown-up','Prize messages are usually tricks.'],
+  ['Someone online asks which school you go to.',['Don’t say – that’s private','Tell them','Send a photo in uniform'],'Don’t say – that’s private','Your school is personal information.'],
+  ['What should you do when you see a red flag?',['Stop, close it, tell a grown-up','Reply to find out more','Keep it secret'],'Stop, close it, tell a grown-up','Stop – close – tell.']]],
+['pass','🔑','Passwords & privacy','o',[
+ ['🔑','A password is like the key to your house. Only you and your mum or dad should have it.'],
+ ['💪','A strong password is long. Try 3 random words joined together, like “Tiger-Rocket-Banana”.'],
+ ['🙅','Never share your password with friends – not even your best friend.'],
+ ['🧑‍🎤','Use a nickname online, not your real full name.'],
+ ['🖼️','Pick a cartoon or animal picture for your profile, not a photo of your face.']],
+ [['Who can know your password?',['Only you and your parents','Your best friend','Anyone who asks'],'Only you and your parents','Passwords are private.'],
+  ['Which password is strongest?',['Tiger-Rocket-Banana','1234','elijah'],'Tiger-Rocket-Banana','Long and random is strongest.'],
+  ['What is a good username?',['A fun nickname','Your full name and age','Your address'],'A fun nickname','Nicknames keep you private.']]],
+['kindonline','💙','Being kind online','o',[
+ ['💙','Behind every screen is a real person with real feelings.'],
+ ['🤔','Before you post or send, THINK: Is it True? Is it Helpful? Is it Kind?'],
+ ['🙅','If someone is mean to you online, don’t reply. Take a screenshot, block them and tell a grown-up.'],
+ ['⏰','Balance screen time with playing outside, reading and family time. Screens off before bed helps you sleep.'],
+ ['😊','Online games are more fun when everyone is kind. Say “good game!”']],
+ [['Before you send a message, THINK if it is…',['True, helpful and kind','Funny only','Fast'],'True, helpful and kind','THINK before you send.'],
+  ['Someone sends you a mean message. What do you do?',['Don’t reply, block and tell a grown-up','Send a meaner one back','Keep it secret'],'Don’t reply, block and tell a grown-up','Grown-ups can help stop it.']]]];
+// "What would you do?" scenarios: [situation, [opts], answer, why, group]
+const SCN=[
+['A new boy is sitting alone at lunch.',['Ask if he wants to sit with you','Point and laugh','Ignore him'],'Ask if he wants to sit with you','Being welcoming is how friendships start.','f'],
+['Your friend falls over in a race.',['Help them up and ask if they’re OK','Keep running and laugh','Tell everyone'],'Help them up and ask if they’re OK','Kind friends help.','f'],
+['A friend says “You can’t play with us.”',['Say OK and find another game or friend','Cry and hit them','Break their game'],'Say OK and find another game or friend','Stay calm – you can try again later.','f'],
+['Someone keeps calling you mean names every day.',['Tell your teacher and Dad','Keep it a secret','Call them names back'],'Tell your teacher and Dad','That’s bullying – grown-ups must know.','f'],
+['You accidentally knock over a friend’s tower.',['Say sorry and help rebuild it','Run away','Say it was their fault'],'Say sorry and help rebuild it','Saying sorry fixes friendships.','f'],
+['Your friend is sad because their pet is ill.',['Listen and say something kind','Talk about your toys','Tell them to stop being sad'],'Listen and say something kind','Listening shows you care.','f'],
+['You win a game against your friend.',['Say “good game!”','Laugh at them','Show off for ages'],'Say “good game!”','Good winners are fun to play with.','f'],
+['A player in a game says: “Tell me your password and I’ll give you free coins.”',['Say no and tell a grown-up','Give the password','Ask for more coins'],'Say no and tell a grown-up','That’s a trick to steal your account.','o'],
+['Someone you don’t know sends you a friend request.',['Ask a grown-up first','Accept it','Send them your photo'],'Ask a grown-up first','Only add people you know in real life.','o'],
+['A pop-up says “Your device has a virus! Click here!”',['Don’t click – tell a grown-up','Click it','Type your name in'],'Don’t click – tell a grown-up','Scary pop-ups are often tricks.','o'],
+['You see a video that scares you.',['Close it and tell a grown-up','Keep watching','Send it to friends'],'Close it and tell a grown-up','You won’t be in trouble.','o'],
+['An online friend asks for a photo of you in your school uniform.',['Say no and tell a grown-up','Send it','Send a different photo'],'Say no and tell a grown-up','Your uniform shows which school you go to.','o'],
+['An online friend says “Let’s talk on a secret app instead.”',['Say no – it’s a red flag – tell a grown-up','Download the app','Keep it secret'],'Say no – it’s a red flag – tell a grown-up','Moving to private chat is a warning sign.','o'],
+['A website asks for your home address to enter a competition.',['Ask a grown-up first','Type it in','Type your school instead'],'Ask a grown-up first','Your address is private.','o'],
+['A friend shares a mean joke about a classmate in a group chat.',['Don’t share it and tell a grown-up','Share it','Add a meaner joke'],'Don’t share it and tell a grown-up','Be an upstander online too.','o'],
+['You read online that eating carrots lets you see in the dark.',['Check with a grown-up or a trusted site','Believe it','Tell everyone it’s true'],'Check with a grown-up or a trusted site','Not everything online is true.','o']];
+const socDone=id=>!!st.soc[id];
+VIEWS.social=()=>{const nf=SOC.filter(l=>l[3]==='f'),no=SOC.filter(l=>l[3]==='o');
+ const row=l=>`<button type="button" class="opt" style="display:flex;width:100%;align-items:center;gap:10px;margin:6px 0;font-size:17px;text-align:left;${socDone(l[0])?'border-color:var(--ok);background:#dcfce7':''}" data-sc="les" data-id="${l[0]}"><span style="font-size:28px">${socDone(l[0])?'✅':l[1]}</span><span>${esc(l[2])}</span></button>`;
+ $('v').innerHTML=`<section class="card"><div class="row sp"><h2 style="margin:0">🤝 Friends & 🛡️ Online Safety</h2><button type="button" class="btn sm" data-go="home">← Back</button></div><p class="sub">Read each lesson, then play the game to test yourself. ${SOC.filter(l=>socDone(l[0])).length}/${SOC.length} lessons done.</p></section>
+ <section class="card"><h3 style="margin-top:0">🤝 Making friends</h3>${nf.map(row).join('')}<button type="button" class="tile" style="background:#db2777;width:100%;min-height:80px;margin-top:8px" data-sc="game" data-g="f"><span>🎭</span>What would you do? – friends game</button></section>
+ <section class="card"><h3 style="margin-top:0">🛡️ Staying safe online</h3>${no.map(row).join('')}<button type="button" class="tile" style="background:#0f766e;width:100%;min-height:80px;margin-top:8px" data-sc="game" data-g="o"><span>🚩</span>Spot the red flag! – online safety game</button></section>
+ <section class="card" style="background:#eef2ff"><h3 style="margin-top:0">🧑‍🤝‍🧑 My trusted grown-ups</h3><p class="sub">People I can always tell if something worries me – online or at school:</p><p style="font-size:20px;font-weight:800">👨 Dad · 👩 Mum · 👩‍🏫 My teacher</p><p class="sub">In the UK, children can also call <b>Childline free on 0800 1111</b>, any time.</p></section>`};
+const SL={};
+function socLesson(id){const l=SOC.find(x=>x[0]===id);if(!l)return;SL.l=l;SL.p=0;tab='social';socPage()}
+function socPage(){const l=SL.l,pg=l[4][SL.p],last=SL.p===l[4].length-1;
+ $('v').innerHTML=`<section class="card" style="text-align:center"><div class="row sp"><button type="button" class="btn sm" data-go="social">← Back</button><span class="sub">${SL.p+1} / ${l[4].length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${(SL.p+1)/l[4].length*100}%"></i></div>
+ <h2>${l[1]} ${esc(l[2])}</h2><div class="big" style="font-size:90px">${pg[0]}</div><p style="font-size:21px;font-weight:700;line-height:1.45">${esc(pg[1])}</p>
+ <button type="button" class="btn sun" data-sc="say">🔊 Read to me</button>
+ <div class="row" style="gap:8px;margin-top:14px">${SL.p?'<button type="button" class="btn" style="flex:1" data-sc="prev">← Back</button>':''}<button type="button" class="btn pri" style="flex:2" data-sc="${last?'check':'next'}">${last?'Quick check ✓':'Next →'}</button></div></section>`;
+ setTimeout(()=>say(pg[1]),250)}
+function socCheck(){const l=SL.l;quiz({back:'social',subj:'life',items:l[5].map(c=>({q:c[0],opts:shuf(c[1]),a:c[2],why:c[3]})),make:()=>l[5].map(c=>({q:c[0],opts:shuf(c[1]),a:c[2],why:c[3]})),
+ onEnd(r,n){if(r>=Math.ceil(n*0.6)&&!st.soc[l[0]]){st.soc[l[0]]=today();addStar('life',3);save();toast('✅ Lesson complete! +3 bonus ⭐')}}})}
+function socGame(g){const mk=()=>shuf(SCN.filter(s=>s[4]===g)).slice(0,7).map(s=>({q:(g==='o'?'🚩 ':'🎭 ')+s[0],opts:shuf(s[1]),a:s[2],why:s[3]}));quiz({back:'social',subj:'life',items:mk(),make:mk})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;const a=b.dataset.sc;
+ if(a==='les')socLesson(b.dataset.id);else if(a==='next'){SL.p++;socPage()}else if(a==='prev'){SL.p--;socPage()}
+ else if(a==='say')say(SL.l[4][SL.p][1]);else if(a==='check')socCheck();else if(a==='game')socGame(b.dataset.g)});
+{const _h=VIEWS.home;VIEWS.home=()=>{_h();const g=[...document.querySelectorAll('#v .grid')].pop();if(g&&!document.querySelector('#v [data-go="social"]'))g.insertAdjacentHTML('beforeend',`<button type="button" class="tile" style="background:#0d9488" data-go="social"><span>🤝</span>Friends & Safety<small>${SOC.filter(l=>socDone(l[0])).length}/${SOC.length} lessons</small></button>`)}}
 /* ===== START ===== */
 if(!st.setup){$('v').innerHTML='';const y=st.year;$('v').innerHTML=`<section class="card" style="text-align:center"><div class="big" style="font-size:70px">🎓</div><h2>Welcome to Hit Study Academy!</h2><p class="sub">Grown-up: which school year is he in? (You can change this later.)</p><div class="grid">${YEARS.map((n,i)=>`<button type="button" class="opt" data-setup="${i}">${n}</button>`).join('')}</div></section>`;
  document.addEventListener('click',function f(e){const b=e.target.closest('[data-setup]');if(!b)return;st.year=+b.dataset.setup;st.setup=1;save();document.removeEventListener('click',f);say('Welcome to Hit Study Academy, '+st.name+'!');render()});hdr();$('nav').innerHTML=''}
