@@ -682,6 +682,105 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!
  if(a==='run'){const T=CL[CSV.i][4],r=kpRun($('cscode').value);const good=r.ok&&T.ok(r.out);$('csout').innerHTML=outHTML(r)+(good?`<p style="font-weight:900;color:var(--ok);font-size:20px;text-align:center">🎉 It works! Great coding!</p><button type="button" class="btn pri wide" data-cs="test">🎮 Now test me</button>`:`<p class="sub">💡 ${r.ok?'Not quite what we wanted yet. ':''}Hint: ${esc(T.hint)}</p>`);if(good){yay();burst('💻');if(!(st.clTry||{})[CL[CSV.i][0]]){st.clTry=st.clTry||{};st.clTry[CL[CSV.i][0]]=1;addStar('coding',2)}}else boo();return}
  if(a==='play'){csPlay();return}
  if(a==='prun'){const r=kpRun($('cspc').value);$('csout').innerHTML=outHTML(r);if(r.ok&&r.out.length)tone(880,100);return}});
+/* ===== BOOST: mistake box, tables rocket, word of the day, brain breaks, grown-up insights ===== */
+/* --- Mistake box (spaced review) --- */
+st.mb=st.mb||[];st.tt=st.tt||{};st.wod=st.wod||{};
+const MBK=it=>(it.s||'')+'|'+it.q;
+function mbAdd(subj,it){if(!it||!it.q||!it.opts)return;const k=subj+'|'+it.q;let m=st.mb.find(x=>MBK(x)===k);
+ if(m){m.lv=0;m.due=dAdd(today(),1)}else{st.mb.push({s:subj,q:it.q,opts:it.opts.slice(),a:it.a,why:it.why||'',pic:it.pic||'',say:it.say||null,big:!!it.big,lv:0,due:dAdd(today(),1)});if(st.mb.length>80)st.mb.shift()}save()}
+const mbDue=()=>st.mb.filter(m=>m.due<=today());
+const _addWrong=addWrong;
+addWrong=function(subj){_addWrong(subj);try{if(!$('qfb')||!Q.o||!Q.items)return;const it=Q.items[Q.i];if(!it)return;
+ if(Q.o.review){const m=st.mb.find(x=>MBK(x)===it._k);if(m){m.lv=0;m.due=dAdd(today(),1);save()}}else if(Q.o.subj===subj)mbAdd(subj,it)}catch(e){}};
+function mbStart(){const d=shuf(mbDue()).slice(0,10);if(!d.length){toast('No mistakes to fix today 🎉');return}
+ const items=d.map(m=>({q:m.q,opts:shuf(m.opts),a:m.a,why:m.why,pic:m.pic,say:m.say,big:m.big,_k:MBK(m),_s:m.s}));
+ quiz({items,back:'home',subj:'review',review:1,make:()=>{const x=shuf(mbDue()).slice(0,10);return x.length?x.map(m=>({q:m.q,opts:shuf(m.opts),a:m.a,why:m.why,pic:m.pic,say:m.say,big:m.big,_k:MBK(m),_s:m.s})):items.map(i=>Object.assign({},i,{_miss:0}))},
+  onRight(){const it=Q.items[Q.i],m=st.mb.find(x=>MBK(x)===it._k);if(!m)return;m.lv++;if(m.lv>=3){st.mb=st.mb.filter(x=>x!==m);toast('🎉 Mistake fixed for good!')}else m.due=dAdd(today(),m.lv===1?2:5);save()}})}
+VIEWS.mistakes=()=>{const d=mbDue(),by={};st.mb.forEach(m=>by[m.s]=(by[m.s]||0)+1);
+ $('v').innerHTML=`<section class="card"><div class="row sp"><h2 style="margin:0">🔁 Mistake Box</h2><button type="button" class="btn sm" data-go="home">← Back</button></div>
+ <p class="sub">Every question you get wrong comes here. Get it right on <b>3 different days</b> and it’s fixed for good! That’s how your brain remembers forever 🧠</p>
+ <div class="big" style="font-size:60px">${d.length?'📦':'✨'}</div><h3 style="text-align:center">${d.length?d.length+' to fix today':'Nothing due today!'}</h3>
+ ${d.length?`<button type="button" class="btn pri wide" data-bx="mb">Fix my mistakes ⭐</button>`:''}
+ <p class="sub" style="text-align:center;margin-top:10px">In the box: ${st.mb.length} · ${Object.entries(by).map(([k,n])=>esc(k)+' '+n).join(' · ')||'empty'}</p></section>`};
+
+/* --- Times Tables Rocket --- */
+const TT={};
+const ttTables=()=>{const y=st.year||0;return y<=1?[2,5,10]:y===2?[2,3,5,10]:y===3?[2,3,4,5,8,10]:[2,3,4,5,6,7,8,9,10,11,12]};
+const ttK=(a,b)=>a+'x'+b,ttM=k=>{const r=st.tt[k];return r&&r.ok>=2&&!r.last0};
+function ttNext(){const tb=TT.tables;let a,b,n=0;do{a=pick(tb);b=1+R(12);n++}while(ttM(ttK(a,b))&&Math.random()<.75&&n<30);if(Math.random()<.5&&a!==b&&b>=2&&b<=12)[a,b]=[b,a];TT.a=a;TT.b=b;TT.in='';TT.t0=Date.now()}
+VIEWS.rocket=()=>{const all=[2,3,4,5,6,7,8,9,10,11,12],mine=ttTables();let m=0,tot=0;all.forEach(a=>{for(let b=1;b<=12;b++){tot++;if(ttM(ttK(a,b))||ttM(ttK(b,a)))m++}});
+ $('v').innerHTML=`<section class="card"><div class="row sp"><h2 style="margin:0">🚀 Times Tables Rocket</h2><button type="button" class="btn sm" data-go="maths">← Back</button></div>
+ <p class="sub">Answer as many as you can in <b>60 seconds</b>! Fast and right = mastered ✅. Best score: <b>${st.ttBest||0}</b></p>
+ <button type="button" class="btn pri wide" style="font-size:22px;padding:16px" data-bx="tgo" data-t="${mine.join(',')}">🚀 Blast off! (${mine.join(', ')} tables)</button>
+ <p class="sub" style="margin:10px 0 4px">Or pick one table:</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${all.map(a=>`<button type="button" class="opt" style="min-height:48px;padding:6px;font-size:18px" data-bx="tgo" data-t="${a}">×${a}</button>`).join('')}<button type="button" class="opt" style="min-height:48px;padding:6px;font-size:14px" data-bx="tgo" data-t="${all.join(',')}">All</button></div></section>
+ <section class="card"><h3 style="margin-top:0">🗺️ My mastery map · ${m}/${tot}</h3><p class="sub" style="margin-top:0">🟩 mastered · 🟨 learning · 🟥 needs practice</p>
+ <div style="display:grid;grid-template-columns:repeat(13,1fr);gap:2px;font-size:11px;font-weight:800;text-align:center"><span>×</span>${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join('')}
+ ${all.map(a=>`<span>${a}</span>`+Array.from({length:12},(_,i)=>{const k=ttK(a,i+1),k2=ttK(i+1,a),r=st.tt[k]||st.tt[k2];const c=ttM(k)||ttM(k2)?'#22c55e':r&&r.last0?'#ef4444':r?'#facc15':'#e5e7eb';return`<span title="${a}×${i+1}=${a*(i+1)}" style="background:${c};border-radius:4px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:#0006">${a*(i+1)}</span>`}).join('')).join('')}</div></section>`};
+function ttDraw(){const left=Math.max(0,TT.end-Date.now());
+ if(left<=0){clearInterval(TT.iv);if(TT.done)return;TT.done=1;const s=TT.score,best=st.ttBest||0;if(s>best){st.ttBest=s}const stars=Math.ceil(s/2);if(stars)addStar('maths',stars);save();
+  $('v').innerHTML=`<section class="card" style="text-align:center"><div class="big">${s>best?'🏆':'🚀'}</div><h2>${s} correct!</h2><p class="sub">${s>best?'NEW PERSONAL BEST! 🎉':'Best: '+best}</p><p>+${stars} ⭐</p>${TT.miss.length?`<p class="sub">Practise these: <b>${TT.miss.slice(0,6).join(' · ')}</b></p>`:''}<button type="button" class="btn pri wide" data-bx="tgo" data-t="${TT.tables.join(',')}">Go again</button><button type="button" class="btn wide" style="margin-top:8px" data-go="rocket">Back</button></section>`;
+  if(s>best){burst('🏆');yay();say('New personal best! '+s)}return}
+ const ans=TT.a*TT.b;$('v').innerHTML=`<section class="card"><div class="row sp"><b>⏱ ${Math.ceil(left/1000)}s</b><b>✅ ${TT.score}</b></div><div class="prog" style="margin:8px 0"><i style="width:${left/600}%"></i></div>
+ <h2 style="text-align:center;font-size:44px;margin:14px 0">${TT.a} × ${TT.b}</h2><div id="ttin" style="text-align:center;font-size:40px;font-weight:900;min-height:56px;border:3px solid var(--line);border-radius:16px;margin-bottom:10px">${TT.in||'?'}</div><div id="ttfb" style="text-align:center;min-height:24px;font-weight:800"></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button type="button" class="opt" style="font-size:28px" data-tk="${k}">${k}</button>`).join('')}</div></section>`}
+function ttTick(){const l=Math.max(0,TT.end-Date.now());const p=document.querySelector('#v .prog i'),t=document.querySelector('#v .row b');if(l<=0){ttDraw();return}if(p)p.style.width=(l/600)+'%';if(t)t.textContent='⏱ '+Math.ceil(l/1000)+'s'}
+function ttCheck(){const ans=TT.a*TT.b,k=ttK(TT.a,TT.b),r=st.tt[k]=st.tt[k]||{ok:0,bad:0},fast=Date.now()-TT.t0<4000;
+ if(+TT.in===ans){TT.score++;r.last0=0;if(fast)r.ok++;tone(880,90);ttNext();ttDraw()}
+ else{r.bad++;r.last0=1;r.ok=0;boo();TT.miss.push(TT.a+'×'+TT.b+'='+ans);const opts=shuf([...new Set([ans,ans+TT.a,Math.max(0,ans-TT.b),ans+1])]);mbAdd('maths',{q:TT.a+' × '+TT.b+' = ?',opts,a:ans,why:TT.a+' × '+TT.b+' = '+ans});
+  const f=$('ttfb');if(f)f.innerHTML=`<span style="color:var(--bad,#dc2626)">${TT.a} × ${TT.b} = ${ans}</span>`;TT.lock=1;setTimeout(()=>{TT.lock=0;if(TT.done)return;ttNext();ttDraw()},1300)}save()}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-tk]');if(k){if(TT.lock)return;const v=k.dataset.tk;if(v==='⌫')TT.in=TT.in.slice(0,-1);else if(v==='✓'){if(TT.in)ttCheck();return}else if(TT.in.length<3)TT.in+=v;
+ const el=$('ttin');if(el)el.textContent=TT.in||'?';if(TT.in.length>=String(TT.a*TT.b).length)ttCheck();return}
+ const b=e.target.closest('[data-bx]');if(!b)return;const a=b.dataset.bx;
+ if(a==='tgo'){TT.tables=b.dataset.t.split(',').map(Number);TT.score=0;TT.miss=[];TT.done=0;TT.lock=0;TT.end=Date.now()+60000;clearInterval(TT.iv);TT.iv=setInterval(()=>{if(tab!=='rocket'||!$('ttin')){if(!$('ttin'))clearInterval(TT.iv);return}ttTick()},250);ttNext();tab='rocket';ttDraw();say('Go!')}
+ if(a==='mb')mbStart();
+ if(a==='wod'){const k=today();if(!st.wod[k]){st.wod[k]=1;addStar('english',2);burst('🌅');yay();toast('+2 ⭐ New word learnt!')}render()}
+ if(a==='wsay'){const w=WOD[dayN()%WOD.length];say(w[0]+'. '+w[1]+'. '+w[2])}
+ if(a==='wes'){const w=WOD[dayN()%WOD.length];say(w[3],'es-ES')}
+ if(a==='fsay'){say(FACTS[dayN()%FACTS.length])}
+ if(a==='bbdone'){bbClose(true)}if(a==='bblater'){bbClose(false)}});
+
+/* --- Word & fact of the day --- */
+const dayN=()=>Math.floor(new Date(today()+'T12:00').getTime()/864e5);
+const WOD=[['brave','Not afraid to do something hard or scary.','The brave firefighter climbed the ladder.','valiente'],['curious','Wanting to know or learn about things.','The curious cat looked inside the box.','curioso'],['enormous','Very, very big.','An enormous whale swam past the boat.','enorme'],['generous','Happy to give and share with others.','It was generous of Sam to share his snack.','generoso'],['patient','Able to wait calmly without getting cross.','Be patient – the cake needs 20 more minutes.','paciente'],['ancient','Very, very old.','We saw ancient pyramids in Egypt.','antiguo'],['predict','To say what you think will happen next.','I predict it will rain this afternoon.','predecir'],['fragile','Easy to break.','Be careful, the glass is fragile.','frágil'],['investigate','To look carefully to find out the truth.','The detective will investigate the clue.','investigar'],['delighted','Very, very happy.','Grandma was delighted with her present.','encantado'],['exhausted','Extremely tired.','After the race, I was exhausted.','agotado'],['transparent','You can see right through it.','Windows are made of transparent glass.','transparente'],['furious','Very, very angry.','The giant was furious when his gold went missing.','furioso'],['habitat','The natural home of an animal or plant.','The polar bear’s habitat is the icy Arctic.','hábitat'],['peculiar','Strange or unusual.','The soup had a peculiar smell.','peculiar'],['determined','Not giving up, even when it is hard.','She was determined to finish the puzzle.','decidido'],['vast','Very wide and huge in size.','The desert is vast and empty.','vasto'],['observe','To watch something carefully.','Scientists observe the stars at night.','observar'],['gigantic','Even bigger than enormous!','A gigantic dinosaur footprint was found.','gigantesco'],['cautious','Careful to avoid danger.','Be cautious when crossing the road.','prudente'],['imagine','To make a picture in your mind.','Imagine you could fly like a bird!','imaginar'],['nervous','A bit worried or scared about something.','I felt nervous before my school play.','nervioso'],['invent','To make something new that never existed.','Who invented the telephone?','inventar'],['marvellous','Wonderful and amazing.','We had a marvellous day at the beach.','maravilloso'],['gloomy','Dark and sad-looking.','It was a gloomy, rainy morning.','sombrío'],['explore','To travel around a place to discover it.','Let’s explore the forest!','explorar'],['honest','Always telling the truth.','Being honest makes people trust you.','honesto'],['swift','Very fast.','The swift cheetah caught up quickly.','veloz'],['ordinary','Normal, nothing special.','It looked like an ordinary rock – but it was gold!','ordinario'],['confident','Believing you can do something well.','Practice makes me feel confident in maths.','seguro'],['shimmer','To shine with a soft, wavy light.','The lake shimmered in the sunlight.','brillar'],['rescue','To save someone from danger.','The lifeguard rescued the swimmer.','rescatar'],['kind','Friendly and caring to others.','Being kind costs nothing.','amable'],['discover','To find something for the first time.','Did you discover anything new today?','descubrir'],['tremendous','Very great or very big.','The team made a tremendous effort.','tremendo']];
+const FACTS=['An octopus has three hearts and blue blood! 🐙','Honey never goes off – people found 3,000-year-old honey that was still good! 🍯','The Sun is so big that about one million Earths could fit inside it. ☀️','A group of flamingos is called a “flamboyance”. 🦩','Your heart beats about 100,000 times every day. ❤️','Bananas are berries, but strawberries are not! 🍌','Sharks were around before trees existed. 🦈','Light from the Sun takes about 8 minutes to reach Earth. 💡','Sloths can hold their breath longer than dolphins – up to 40 minutes! 🦥','There are more stars in space than grains of sand on all of Earth’s beaches. ✨','A snail can sleep for three years. 🐌','The Great Wall of China is over 20,000 km long. 🧱','Butterflies taste with their feet! 🦋','Your bones are stronger than steel of the same weight. 🦴','Equatorial Guinea’s capital, Malabo, is on an island called Bioko. 🏝️','Cows have best friends and get stressed when apart. 🐄','A day on Venus is longer than a year on Venus! 🪐','Elephants can’t jump – but they can swim very well. 🐘','The word “alphabet” comes from the first two Greek letters: alpha and beta. 🔤','Spanish is spoken by over 500 million people. 🇪🇸','Your brain uses about 20% of your body’s energy. 🧠','Penguins propose with a pebble! 🐧','Lightning is five times hotter than the surface of the Sun. ⚡','A blue whale’s heart is as big as a small car. 🐋','The Amazon rainforest makes lots of the world’s oxygen. 🌳','Koalas sleep up to 22 hours a day. 🐨','Water can be ice, liquid or gas (steam). 💧','The first computer programmer was a woman called Ada Lovelace. 💻','Some turtles can breathe through their bottoms! 🐢','A cheetah can run as fast as a car on a motorway – about 110 km/h. 🐆'];
+function wodHTML(){const w=WOD[dayN()%WOD.length],f=FACTS[dayN()%FACTS.length],done=st.wod[today()];
+ return`<section class="card" style="background:linear-gradient(135deg,#fff7ed,#fef3c7)"><div class="row sp"><h3 style="margin:0">🌅 Word of the day</h3><button type="button" class="btn sm sun" data-bx="wsay">🔊</button></div>
+ <p style="font-size:30px;font-weight:900;margin:6px 0 2px;color:#c2410c">${esc(w[0])}</p><p style="margin:0">${esc(w[1])}</p><p class="sub" style="margin:4px 0"><i>“${esc(w[2])}”</i></p>
+ <p style="margin:4px 0">🇪🇸 Spanish: <b>${esc(w[3])}</b> <button type="button" class="btn sm" data-bx="wes">🔊</button></p>
+ ${done?'<p style="font-weight:800;color:var(--ok);margin:6px 0">✅ Learnt today!</p>':`<button type="button" class="btn pri wide" style="margin-top:6px" data-bx="wod">I can use it in a sentence! +2 ⭐</button>`}
+ <hr style="border:0;border-top:2px dashed #fcd34d;margin:12px 0"><div class="row sp"><b>🤯 Fun fact</b><button type="button" class="btn sm" data-bx="fsay">🔊</button></div><p style="margin:6px 0 0">${esc(f)}</p></section>`}
+
+/* --- Home & maths additions --- */
+const _home=VIEWS.home;
+VIEWS.home=()=>{_home();const g=document.querySelector('#v .grid');if(!g)return;const d=mbDue().length;
+ g.insertAdjacentHTML('beforebegin',`<section class="card"><h3 style="margin:0 0 8px">⚡ Power-ups</h3><div class="grid">
+ <button type="button" class="tile" style="background:#0f766e;min-height:100px" data-go="rocket"><span>🚀</span>Tables Rocket<small>Best: ${st.ttBest||0}</small></button>
+ <button type="button" class="tile" style="background:${d?'#b91c1c':'#64748b'};min-height:100px" data-go="mistakes"><span>🔁</span>Mistake Box<small>${d?d+' to fix today':'all fixed ✨'}</small></button></div></section>`+wodHTML())};
+const _maths=VIEWS.maths;
+VIEWS.maths=()=>{_maths();const c=document.querySelector('#v section');if(c&&!document.querySelector('#v [data-go="rocket"]'))c.insertAdjacentHTML('afterend',`<button type="button" class="tile" style="background:#0f766e;width:100%;min-height:80px;margin:10px 0" data-go="rocket"><span>🚀</span>Times Tables Rocket – 60 second challenge</button>`)};
+
+/* --- Brain breaks --- */
+const BB=[['🤸','Do 15 star jumps!'],['🦩','Stand on one leg like a flamingo – then swap!'],['🙆','Stretch up high to the sky, then touch your toes – 5 times!'],['🏃','Run on the spot as fast as you can!'],['🐸','Do 10 frog jumps!'],['🌬️','Breathe in slowly for 4… hold for 4… out for 4. Do it 4 times.'],['💃','Dance like nobody’s watching!'],['🦀','Walk like a crab around the room!'],['🔄','Roll your shoulders 10 times forward, then 10 back.'],['🐻','Bear walk on hands and feet!']];
+let bbAct=0,bbOn=false;
+setInterval(()=>{if(document.hidden||bbOn||st.bb===false||!st.setup)return;bbAct+=15;if(bbAct>=20*60){bbAct=0;bbShow()}},15000);
+function bbShow(){bbOn=true;const m=pick(BB);let n=45;const d=document.createElement('div');d.id='bbov';d.style.cssText='position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#4f46e5,#06b6d4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px';
+ d.innerHTML=`<div style="font-size:26px;font-weight:900">🧠 Brain break!</div><div style="font-size:110px;margin:10px 0">${m[0]}</div><div style="font-size:26px;font-weight:800;max-width:420px">${m[1]}</div><div id="bbn" style="font-size:64px;font-weight:900;margin:16px 0">${n}</div><button type="button" class="btn pri" style="font-size:22px;padding:14px 28px" data-bx="bbdone">Done! +2 ⭐</button><button type="button" class="btn sm" style="margin-top:14px;background:#fff3;color:#fff" data-bx="bblater">Later</button>`;
+ document.body.appendChild(d);say('Brain break! '+m[1]);bbShow.iv=setInterval(()=>{n--;const e=$('bbn');if(e)e.textContent=Math.max(0,n);if(n===0){yay();say('Great job! Back to learning.')}},1000)}
+function bbClose(ok){clearInterval(bbShow.iv);const d=$('bbov');if(d)d.remove();bbOn=false;if(ok){addStar('life',2);burst('💪')}else bbAct=15*60}
+
+/* --- Grown-ups insights --- */
+const _grown=VIEWS.grown;
+VIEWS.grown=()=>{_grown();const v=$('v');if(!v.innerHTML.includes('🔢 Maths'))return;
+ const days=[];for(let i=6;i>=0;i--){const k=dAdd(today(),-i);days.push([k,Object.values(st.days[k]||{}).reduce((a,b)=>a+b,0)])}const mx=Math.max(1,...days.map(x=>x[1])),wk=days.reduce((a,x)=>a+x[1],0);
+ const by={};st.mb.forEach(m=>by[m.s]=(by[m.s]||0)+1);const weak=Object.entries(st.subj).filter(([k,s])=>!['review','bonus'].includes(k)&&s.right+s.wrong>=10).map(([k,s])=>[k,Math.round(s.right/(s.right+s.wrong)*100)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ const tw=Object.entries(st.tt).filter(([k,r])=>r.last0||r.bad>r.ok).map(([k])=>k.replace('x','×')).slice(0,10);
+ v.insertAdjacentHTML('afterbegin',`<section class="card"><h3 style="margin-top:0">🎯 Where to help</h3>
+ <p><b>Lowest scores:</b> ${weak.length?weak.map(([k,p])=>esc(k)+' '+p+'%').join(' · '):'Not enough answers yet'}</p>
+ <p><b>Mistake Box:</b> ${st.mb.length?Object.entries(by).map(([k,n])=>esc(k)+' '+n).join(' · ')+` (${mbDue().length} due today)`:'empty – great!'}</p>
+ <p><b>Times tables to practise:</b> ${tw.length?tw.join(' · '):'none yet'} · Rocket best: ${st.ttBest||0}</p>
+ <p class="sub">💡 Tip: 15 minutes a day beats 2 hours once a week. Ask him to teach you today’s word of the day!</p>
+ <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="bbsw" ${st.bb===false?'':'checked'}> Brain breaks every 20 minutes</label></section>`);
+ const sw=$('bbsw');if(sw)sw.onchange=()=>{st.bb=sw.checked;save()}};
 /* ===== START ===== */
 if(!st.setup){$('v').innerHTML='';const y=st.year;$('v').innerHTML=`<section class="card" style="text-align:center"><div class="big" style="font-size:70px">🎓</div><h2>Welcome to Hit Study Academy!</h2><p class="sub">Grown-up: which school year is he in? (You can change this later.)</p><div class="grid">${YEARS.map((n,i)=>`<button type="button" class="opt" data-setup="${i}">${n}</button>`).join('')}</div></section>`;
  document.addEventListener('click',function f(e){const b=e.target.closest('[data-setup]');if(!b)return;st.year=+b.dataset.setup;st.setup=1;save();document.removeEventListener('click',f);say('Welcome to Hit Study Academy, '+st.name+'!');render()});hdr();$('nav').innerHTML=''}
