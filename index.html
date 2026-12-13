@@ -1100,55 +1100,150 @@ const SEN=[
   MC('Which sentence comes FIRST?',['First, I woke up.','Then I ate breakfast.','Finally, I went to bed.'],'First starts the story.'),
   MC('Which word makes something exciting happen?',['Suddenly','Then','Next'],'Suddenly means something surprising happened.'),
   WR('Write 3 sentences about your day. Use First, Then and Finally.',['first','then','finally'],'First, I… Then I… Finally, I…')]]];
+/* Spanish version: pages [emoji, Spanish rule, Spanish example, English help] */
+const SENES=[
+['que','✏️','¿Qué es una frase?',[
+ ['💡','Una frase es un grupo de palabras que tiene sentido.','El perro corre.','A sentence is a group of words that makes sense.'],
+ ['🔠','Una frase empieza con MAYÚSCULA.','Mi gato es negro.','It starts with a capital letter.'],
+ ['⏺️','Una frase termina con un punto.','Me gusta el fútbol.','It ends with a full stop.'],
+ ['👀','En español, “yo” va en minúscula. Solo lleva mayúscula al principio de la frase.','Mamá y yo vamos al parque.','In Spanish “yo” (I) is NOT a capital – only at the start of a sentence.']],
+ [MC('¿Cuál es una frase?',['El perro ladra.','el perro ladra','El perro grande'],'Tiene mayúscula, punto y tiene sentido.'),
+  MC('¿Cómo empieza una frase?',['Con mayúscula','Con punto','Con coma'],'Las frases empiezan con mayúscula.'),
+  MC('¿Cuál está bien?',['Papá y yo jugamos.','Papá y Yo jugamos.','papá y yo jugamos'],'“Yo” va en minúscula en medio de la frase.'),
+  BU('El gato duerme en la cama.'),
+  WR('Escribe una frase sobre tu comida favorita.',[],'Ejemplo: “Me gusta la paella.”')]],
+['quien','👦','Quién + verbo',[
+ ['👦','Una frase dice de QUIÉN habla…','Elijah…','A sentence says WHO it is about…'],
+ ['🏃','…y QUÉ HACE. Esa palabra es el verbo.','Elijah salta.','…and what they DO – the verb.'],
+ ['📋','Verbos: corre, come, juega, lee, nada, canta.','Los pájaros vuelan.','Doing words: runs, eats, plays, reads, swims, sings.'],
+ ['✨','En español no siempre hace falta decir “yo”: el verbo ya lo dice.','Juego al fútbol. = Yo juego al fútbol.','In Spanish you can leave out “I” – the verb ending shows who.']],
+ [MC('¿Cuál es el verbo en “El pez nada.”?',['nada','pez','El'],'Nadar es lo que hace el pez.'),
+  MC('¿De quién habla “La profesora sonríe.”?',['La profesora','sonríe','De nadie'],'La profesora es quien sonríe.'),
+  MC('“Juego al fútbol.” ¿Quién juega?',['Yo','Tú','Ella'],'“Juego” termina en -o: es yo.'),
+  BU('Mi hermano juega al fútbol.'),
+  WR('Escribe qué hace tu amigo en el recreo.',[],'Ejemplo: “Mi amigo Sam corre mucho.”')]],
+['donde','📍','Dónde y cuándo',[
+ ['📍','Di DÓNDE pasa.','El perro corre en el parque.','Say WHERE it happens.'],
+ ['⏰','Di CUÁNDO pasa.','El sábado, el perro corre en el parque.','Say WHEN it happens.'],
+ ['📅','Palabras de tiempo: hoy, ayer, mañana, por la mañana, por la noche, después del cole.','Por la noche, veo las estrellas.','Time words: today, yesterday, tomorrow, in the morning, at night, after school.']],
+ [MC('¿Qué parte dice DÓNDE? “Comemos en el jardín.”',['en el jardín','Comemos','ninguna'],'En el jardín es el lugar.'),
+  MC('¿Qué significa “ayer”?',['yesterday','tomorrow','today'],'Ayer = yesterday.'),
+  MC('¿Qué significa “mañana” en “Mañana voy al cole.”?',['tomorrow','morning','yesterday'],'“Mañana” = tomorrow, y “la mañana” = the morning.'),
+  BU('Por la mañana, me lavo los dientes.'),
+  WR('Escribe cuándo y dónde juegas.',[],'Ejemplo: “Después del cole, juego en el jardín.”')]],
+['unir','🔗','Unir ideas: y, pero, porque',[
+ ['➕','Y = and. Añade más.','Me gusta la pizza y la pasta.','Y means AND.'],
+ ['↔️','PERO = but. Dice algo diferente.','Quería jugar pero llovía.','Pero means BUT.'],
+ ['❓','PORQUE = because. Dice por qué.','Estoy feliz porque es mi cumpleaños.','Porque means BECAUSE.'],
+ ['⚠️','Cuidado: la pregunta es “¿Por qué?” (separado). La respuesta es “porque” (junto).','¿Por qué ríes? Porque estoy contento.','Why? = ¿Por qué? (two words). Because = porque (one word).']],
+ [MC('Llevo abrigo ___ hace frío.',['porque','pero','y'],'Porque dice por qué llevo abrigo.'),
+  MC('Me gustan las manzanas ___ no las peras.',['pero','porque','y'],'Pero muestra algo diferente.'),
+  MC('Tengo un gato ___ un perro.',['y','pero','porque'],'Y añade más.'),
+  MC('¿Cómo se escribe “because”?',['porque','por qué','porqué'],'Porque: junto y sin tilde.'),
+  BU('Sonrío porque gané la carrera.'),
+  WR('Escribe una frase con “porque”.',['porque'],'Ejemplo: “Me gustan los sábados porque…”')]],
+['describir','🎨','Palabras que describen (adjetivos)',[
+ ['🎨','Los adjetivos describen cosas: grande, pequeño, rojo, feliz.','un árbol alto','Describing words: big, small, red, happy.'],
+ ['🔄','En español, el adjetivo normalmente va DESPUÉS de la cosa.','un coche rojo','In Spanish the describing word usually comes AFTER the thing: a car red.'],
+ ['👦👧','Cambia el final: -o para palabras masculinas, -a para femeninas.','el perro pequeño, la mesa pequeña','The ending changes to match: -o or -a.'],
+ ['➕','Si hay más de uno, añade -s.','las flores rojas','More than one: add -s.']],
+ [MC('¿Cómo se dice “a red car”?',['un coche rojo','un rojo coche','una coche roja'],'El adjetivo va después: coche rojo.'),
+  MC('La casa es ___.',['blanca','blanco','blancos'],'Casa es femenino: blanca.'),
+  MC('Los perros son ___.',['grandes','grande','granda'],'Plural: grandes.'),
+  BU('El dragón enorme ruge.'),
+  WR('Escribe una frase sobre un animal con un adjetivo.',[],'Ejemplo: “La jirafa alta come hojas.”')]],
+['signos','❓','Preguntas y exclamaciones',[
+ ['❓','En español las preguntas llevan DOS signos: ¿ al principio y ? al final.','¿Dónde está mi mochila?','Spanish questions have two marks: ¿ at the start and ? at the end.'],
+ ['🧐','Palabras de pregunta: qué, quién, dónde, cuándo, por qué, cómo.','¿Cómo te llamas?','Question words: what, who, where, when, why, how.'],
+ ['❗','Las exclamaciones también llevan dos: ¡ y !','¡Qué pastel tan grande!','Exclamations also have two marks: ¡ and !']],
+ [MC('¿Cuál está bien?',['¿Dónde vives?','Dónde vives?','¿Dónde vives¿'],'¿ al principio y ? al final.'),
+  MC('¿Cuál está bien?',['¡Cuidado!','Cuidado!','!Cuidado¡'],'¡ al principio y ! al final.'),
+  MC('¿Qué significa “¿Cómo te llamas?”?',['What is your name?','How old are you?','Where do you live?'],'Llamarse = to be called.'),
+  BU('¿Por qué el cielo es azul?'),
+  WR('Escribe una pregunta para tu profesora.',['¿?'],'Empieza con ¿ y termina con ?')]],
+['listas','📝','Comas en las listas',[
+ ['📝','Pon una coma entre las cosas de una lista.','rojo, azul, verde','Put a comma between things in a list.'],
+ ['➕','Antes de la última cosa pon “y”, sin coma.','Compré manzanas, plátanos y uvas.','Put “y” (and) before the last one – no comma.']],
+ [MC('¿Cuál está bien?',['Veo un gato, un perro y un pájaro.','Veo un gato un perro y un pájaro.','Veo, un gato, un perro, y, un pájaro.'],'Comas entre las cosas y “y” antes de la última.'),
+  BU('Necesitamos lápices, papel y pegamento.'),
+  WR('Escribe tres cosas de tu mochila.',[',','y'],'Ejemplo: “En mi mochila hay un libro, un lápiz y…”')]],
+['pasado','⏪','Hablar de ayer',[
+ ['⏪','Hoy: juego. Ayer: jugué.','Ayer jugué al fútbol.','Today I play. Yesterday I played.'],
+ ['🏊','Verbos en -ar: hablar → hablé, jugar → jugué, nadar → nadé.','Ayer nadé en la piscina.','-ar verbs: I spoke, I played, I swam.'],
+ ['🍕','Verbos en -er e -ir: comer → comí, vivir → viví, ver → vi.','Comí pizza.','-er/-ir verbs: I ate, I lived, I saw.'],
+ ['⭐','Especial: ir → fui.','Ayer fui al parque.','Special: ir (to go) → fui (I went).']],
+ [MC('Ayer ___ al parque.',['fui','voy','iré'],'Ir → fui.'),
+  MC('Anoche ___ pizza.',['comí','como','comeré'],'Comer → comí.'),
+  MC('Ayer ___ en la piscina.',['nadé','nado','nadaré'],'Nadar → nadé.'),
+  BU('Ayer vi un arcoíris.'),
+  WR('Escribe qué hiciste ayer.',['ayer'],'Empieza con “Ayer…”')]],
+['cuento','📖','Un cuento con frases',[
+ ['📖','Un cuento tiene principio, medio y final.','Primero, me desperté.','A story has a beginning, a middle and an end.'],
+ ['🔢','Palabras para ordenar: Primero, Luego, Después, De repente, Al final.','De repente, ¡se apagaron las luces!','Order words: First, Then, After, Suddenly, Finally.'],
+ ['🔍','Lee tu cuento en voz alta. ¿Tiene sentido? ¿Mayúsculas y puntos?','Al final, volvimos a casa.','Read it aloud. Does it make sense? Capitals and full stops?']],
+ [MC('¿Qué palabra sirve para el FINAL?',['Al final','Primero','De repente'],'Al final = finally.'),
+  MC('¿Qué significa “De repente”?',['Suddenly','Finally','First'],'De repente = suddenly.'),
+  MC('¿Qué frase va primero?',['Primero, me desperté.','Luego desayuné.','Al final, me fui a la cama.'],'Primero empieza el cuento.'),
+  WR('Escribe 3 frases sobre tu día. Usa Primero, Luego y Al final.',['primero','luego','al final'],'Primero… Luego… Al final…')]]];
 const SP={};
-VIEWS.sentence=()=>{const n=SEN.filter(l=>st.sent[l[0]]).length;
- $('v').innerHTML=`<section class="card"><div class="row sp"><h2 style="margin:0">🏫 Sentence School</h2><button type="button" class="btn sm" data-go="english">← Back</button></div><p class="sub">Learn step by step how to write great sentences. ${n}/${SEN.length} lessons done.</p><div class="prog"><i style="width:${n/SEN.length*100}%"></i></div></section>
- <section class="card">${SEN.map((l,i)=>{const done=st.sent[l[0]],open=i===0||st.sent[SEN[i-1][0]]||done;return`<button type="button" class="opt" style="display:flex;width:100%;align-items:center;gap:10px;margin:6px 0;font-size:17px;text-align:left;${done?'border-color:var(--ok);background:#dcfce7':''}${open?'':';opacity:.45'}" data-se="les" data-i="${i}"><span style="font-size:28px">${done?'✅':open?l[1]:'🔒'}</span><span><b>${i+1}. ${esc(l[2])}</b></span></button>`}).join('')}
- <p class="sub" style="margin:8px 0 0">Each lesson unlocks the next one. 🔓</p></section>`};
-function seLesson(i){const l=SEN[i];if(i>0&&!st.sent[SEN[i-1][0]]&&!st.sent[l[0]]){toast('🔒 Finish lesson '+i+' first');say('Finish the lesson before this one first');return}SP.i=i;SP.p=0;tab='sentence';sePage()}
-function sePage(){const l=SEN[SP.i],pg=l[3][SP.p],last=SP.p===l[3].length-1;
- $('v').innerHTML=`<section class="card" style="text-align:center"><div class="row sp"><button type="button" class="btn sm" data-go="sentence">← Back</button><span class="sub">${SP.p+1} / ${l[3].length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${(SP.p+1)/l[3].length*100}%"></i></div>
+const ST_=(en,es)=>SP.es?es:en,LG=()=>SP.es?'es-ES':'en-GB';
+function seSet(es){SP.es=!!es;SP.S=es?SENES:SEN;st.sentEs=st.sentEs||{};SP.P=es?st.sentEs:st.sent;SP.back=es?'frases':'sentence'}
+function seMenu(es){seSet(es);const n=SP.S.filter(l=>SP.P[l[0]]).length;
+ $('v').innerHTML=`<section class="card"><div class="row sp"><h2 style="margin:0">${es?'🇪🇸 Escuela de frases':'🏫 Sentence School'}</h2><button type="button" class="btn sm" data-go="${es?'spanish':'english'}">← Back</button></div><p class="sub">${es?'Aprende paso a paso a escribir frases en español. · Learn to write sentences in Spanish, step by step.':'Learn step by step how to write great sentences.'} ${n}/${SP.S.length} ${es?'lecciones':'lessons done'}.</p><div class="prog"><i style="width:${n/SP.S.length*100}%"></i></div>
+ <button type="button" class="btn wide" style="margin-top:10px" data-go="${es?'sentence':'frases'}">${es?'🇬🇧 Sentence School in English':'🇪🇸 Also in Spanish: Escuela de frases'}</button></section>
+ <section class="card">${SP.S.map((l,i)=>{const done=SP.P[l[0]],open=i===0||SP.P[SP.S[i-1][0]]||done;return`<button type="button" class="opt" style="display:flex;width:100%;align-items:center;gap:10px;margin:6px 0;font-size:17px;text-align:left;${done?'border-color:var(--ok);background:#dcfce7':''}${open?'':';opacity:.45'}" data-se="les" data-es="${es?1:''}" data-i="${i}"><span style="font-size:28px">${done?'✅':open?l[1]:'🔒'}</span><span><b>${i+1}. ${esc(l[2])}</b></span></button>`}).join('')}
+ <p class="sub" style="margin:8px 0 0">${es?'Cada lección abre la siguiente 🔓':'Each lesson unlocks the next one. 🔓'}</p></section>`}
+VIEWS.sentence=()=>seMenu(false);VIEWS.frases=()=>seMenu(true);
+function seLesson(i,es){seSet(es);const l=SP.S[i];if(i>0&&!SP.P[SP.S[i-1][0]]&&!SP.P[l[0]]){toast(ST_('🔒 Finish lesson '+i+' first','🔒 Primero termina la lección '+i));return}SP.i=i;SP.p=0;tab=SP.back;sePage()}
+function seSayPage(){const pg=SP.S[SP.i][3][SP.p];say(pg[1]+(SP.es?' Por ejemplo: ':' For example: ')+pg[2],LG())}
+function sePage(){const l=SP.S[SP.i],pg=l[3][SP.p],last=SP.p===l[3].length-1;
+ $('v').innerHTML=`<section class="card" style="text-align:center"><div class="row sp"><button type="button" class="btn sm" data-go="${SP.back}">← Back</button><span class="sub">${SP.p+1} / ${l[3].length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${(SP.p+1)/l[3].length*100}%"></i></div>
  <h2>${l[1]} ${esc(l[2])}</h2><div class="big" style="font-size:76px">${pg[0]}</div><p style="font-size:21px;font-weight:700;line-height:1.45">${esc(pg[1])}</p>
- <div style="background:#eef2ff;border-radius:16px;padding:14px;font-size:22px;font-weight:800;color:#3730a3;margin:8px 0">“${esc(pg[2])}”</div>
- <button type="button" class="btn sun" data-se="say">🔊 Read to me</button>
- <div class="row" style="gap:8px;margin-top:14px">${SP.p?'<button type="button" class="btn" style="flex:1" data-se="prev">← Back</button>':''}<button type="button" class="btn pri" style="flex:2" data-se="${last?'prac':'next'}">${last?'Let’s practise ✏️':'Next →'}</button></div></section>`;
- setTimeout(()=>say(pg[1]+' For example: '+pg[2]),250)}
-function sePrac(){const l=SEN[SP.i];SP.items=l[4].map(x=>Object.assign({},x,x.t==='mc'?{opts:shuf(x.o)}:x.t==='bu'?{w:seShuf(x.s.split(' ')),pick:[]}:{}));SP.k=0;SP.right=0;SP.miss=false;seDraw()}
+ <div style="background:#eef2ff;border-radius:16px;padding:14px;font-size:22px;font-weight:800;color:#3730a3;margin:8px 0">“${esc(pg[2])}”</div>${pg[3]?`<p class="sub">🇬🇧 ${esc(pg[3])}</p>`:''}
+ <button type="button" class="btn sun" data-se="say">🔊 ${ST_('Read to me','Léemelo')}</button>
+ <div class="row" style="gap:8px;margin-top:14px">${SP.p?'<button type="button" class="btn" style="flex:1" data-se="prev">←</button>':''}<button type="button" class="btn pri" style="flex:2" data-se="${last?'prac':'next'}">${last?ST_('Let’s practise ✏️','¡A practicar! ✏️'):ST_('Next →','Siguiente →')}</button></div></section>`;
+ setTimeout(seSayPage,250)}
+function sePrac(){const l=SP.S[SP.i];SP.items=l[4].map(x=>Object.assign({},x,x.t==='mc'?{opts:shuf(x.o)}:x.t==='bu'?{w:seShuf(x.s.split(' ')),pick:[]}:{}));SP.k=0;SP.right=0;SP.miss=false;seDraw()}
 function seShuf(w){let s;do{s=shuf(w)}while(w.length>2&&s.join(' ')===w.join(' '));return s.map((x,i)=>({x,i}))}
 function seDraw(){const it=SP.items[SP.k],n=SP.items.length;
- if(!it){const l=SEN[SP.i],ok=SP.right>=Math.ceil(n*0.7);if(ok&&!st.sent[l[0]]){st.sent[l[0]]=today();addStar('english',3);save()}
-  $('v').innerHTML=`<section class="card" style="text-align:center"><div class="big">${ok?'🏆':'💪'}</div><h2>${SP.right} out of ${n}!</h2><p class="sub">${ok?'Lesson complete! +3 bonus ⭐'+(SP.i<SEN.length-1?' – the next lesson is unlocked 🔓':' – you finished Sentence School! 🎓'):'Nearly! Read the lesson again and have another go.'}</p>
-  ${ok&&SP.i<SEN.length-1?`<button type="button" class="btn pri wide" data-se="les" data-i="${SP.i+1}">Next lesson →</button>`:`<button type="button" class="btn pri wide" data-se="prac">Try again</button>`}<button type="button" class="btn wide" style="margin-top:8px" data-go="sentence">Back</button></section>`;
-  if(ok){burst('🏆');yay();say(SP.i<SEN.length-1?'Lesson complete! Well done!':'You finished Sentence School! Amazing!')}return}
- const head=`<section class="card"><div class="row sp"><button type="button" class="btn sm" data-go="sentence">← Back</button><span class="sub">${SP.k+1} / ${n} · ⭐ ${SP.right}</span></div><div class="prog" style="margin:10px 0"><i style="width:${SP.k/n*100}%"></i></div>`;
- if(it.t==='mc'){$('v').innerHTML=head+`<h2 style="text-align:center">${esc(it.q)}</h2><div style="display:grid;gap:10px">${it.opts.map((o,i)=>`<button type="button" class="opt" data-se="mc" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="sefb"></div></section>`;return}
- if(it.t==='bu'){$('v').innerHTML=head+`<h2 style="text-align:center">🧩 Build the sentence</h2><p class="sub" style="text-align:center">Tap the words in the right order. Tap a word in your sentence to take it back.</p>
-  <div style="min-height:64px;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${it.pick.map((p,j)=>`<button type="button" class="btn" style="font-size:20px" data-se="unp" data-j="${j}">${esc(it.w[p].x)}</button>`).join('')||'<span class="sub" style="padding:10px">Your sentence goes here…</span>'}</div>
+ if(!it){const l=SP.S[SP.i],ok=SP.right>=Math.ceil(n*0.7),more=SP.i<SP.S.length-1;if(ok&&!SP.P[l[0]]){SP.P[l[0]]=today();addStar(SP.es?'spanish':'english',3);save()}
+  $('v').innerHTML=`<section class="card" style="text-align:center"><div class="big">${ok?'🏆':'💪'}</div><h2>${SP.right} / ${n}!</h2><p class="sub">${ok?ST_('Lesson complete! +3 bonus ⭐','¡Lección terminada! +3 ⭐')+(more?' 🔓':' 🎓'):ST_('Nearly! Read the lesson again and have another go.','¡Casi! Lee la lección otra vez e inténtalo de nuevo.')}</p>
+  ${ok&&more?`<button type="button" class="btn pri wide" data-se="les" data-es="${SP.es?1:''}" data-i="${SP.i+1}">${ST_('Next lesson →','Siguiente lección →')}</button>`:`<button type="button" class="btn pri wide" data-se="prac">${ST_('Try again','Otra vez')}</button>`}<button type="button" class="btn wide" style="margin-top:8px" data-go="${SP.back}">Back</button></section>`;
+  if(ok){burst('🏆');yay();say(ST_(more?'Lesson complete! Well done!':'You finished Sentence School! Amazing!',more?'¡Lección terminada! ¡Muy bien!':'¡Terminaste la escuela de frases! ¡Increíble!'),LG())}return}
+ const head=`<section class="card"><div class="row sp"><button type="button" class="btn sm" data-go="${SP.back}">← Back</button><span class="sub">${SP.k+1} / ${n} · ⭐ ${SP.right}</span></div><div class="prog" style="margin:10px 0"><i style="width:${SP.k/n*100}%"></i></div>`;
+ if(it.t==='mc'){$('v').innerHTML=head+`<h2 style="text-align:center">${esc(it.q)}</h2><div style="text-align:center"><button type="button" class="btn sm sun" data-se="qsay">🔊</button></div><div style="display:grid;gap:10px;margin-top:10px">${it.opts.map((o,i)=>`<button type="button" class="opt" data-se="mc" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="sefb"></div></section>`;return}
+ if(it.t==='bu'){$('v').innerHTML=head+`<h2 style="text-align:center">🧩 ${ST_('Build the sentence','Construye la frase')}</h2><p class="sub" style="text-align:center">${ST_('Tap the words in the right order. Tap a word in your sentence to take it back.','Toca las palabras en orden. · Tap the words in the right order.')}</p>
+  <div style="min-height:64px;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${it.pick.map((p,j)=>`<button type="button" class="btn" style="font-size:20px" data-se="unp" data-j="${j}">${esc(it.w[p].x)}</button>`).join('')||`<span class="sub" style="padding:10px">${ST_('Your sentence goes here…','Tu frase va aquí…')}</span>`}</div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${it.w.map((w,j)=>it.pick.includes(j)?'':`<button type="button" class="opt" style="min-height:50px;padding:8px 14px;font-size:20px" data-se="pk" data-j="${j}">${esc(w.x)}</button>`).join('')}</div>
-  ${it.pick.length===it.w.length?'<button type="button" class="btn pri wide" style="margin-top:12px" data-se="buchk">Check ✓</button>':''}<div id="sefb"></div></section>`;return}
- $('v').innerHTML=head+`<h2 style="text-align:center">✍️ ${esc(it.q)}</h2>${it.tip?`<p class="sub" style="text-align:center">💡 ${esc(it.tip)}</p>`:''}
- <textarea id="sewr" rows="4" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:3px solid var(--line)" spellcheck="true" placeholder="Write here…">${esc(it.txt||'')}</textarea>
- <div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sun" style="flex:1" data-se="wsay">🔊 Read mine</button><button type="button" class="btn pri" style="flex:2" data-se="wchk">Check ✓</button></div><div id="sefb"></div></section>`}
-function seRules(t,need){t=t.trim();const sents=t.split(/(?<=[.!?])\s+/).filter(Boolean),R=[];
- R.push([sents.length&&sents.every(s=>/^[A-Z]/.test(s)),'Starts with a capital letter']);
- R.push([/[.!?]$/.test(t),'Ends with . ? or !']);
- R.push([t.split(/\s+/).length>=4,'At least 4 words']);
- if(/(^|\s)i(\s|'|’|$)/.test(t))R.push([false,'Write “I” as a capital']);
- need.forEach(w=>{if(w==='?')R.push([/\?$/.test(t),'Ends with a question mark ?']);else if(w===',')R.push([t.includes(','),'Uses commas in the list']);else if(w===' and ')R.push([/\sand\s/i.test(t),'Uses “and” before the last thing']);else R.push([new RegExp('\\b'+w+'\\b','i').test(t),'Uses “'+w[0].toUpperCase()+w.slice(1)+'”'])});
+  ${it.pick.length===it.w.length?`<button type="button" class="btn pri wide" style="margin-top:12px" data-se="buchk">${ST_('Check ✓','Comprobar ✓')}</button>`:''}<div id="sefb"></div></section>`;return}
+ $('v').innerHTML=head+`<h2 style="text-align:center">✍️ ${esc(it.q)}</h2>${it.tip?`<p class="sub" style="text-align:center">💡 ${esc(it.tip)}</p>`:''}${SP.es?'<div class="row" style="gap:6px;justify-content:center">'+['¿','?','¡','!','á','é','í','ó','ú','ñ'].map(c=>`<button type="button" class="btn sm" style="font-size:20px;min-width:40px" data-se="ch" data-c="${c}">${c}</button>`).join('')+'</div>':''}
+ <textarea id="sewr" rows="4" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:3px solid var(--line);margin-top:8px" spellcheck="true" lang="${SP.es?'es':'en'}" placeholder="${ST_('Write here…','Escribe aquí…')}">${esc(it.txt||'')}</textarea>
+ <div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sun" style="flex:1" data-se="wsay">🔊 ${ST_('Read mine','Léela')}</button><button type="button" class="btn pri" style="flex:2" data-se="wchk">${ST_('Check ✓','Comprobar ✓')}</button></div><div id="sefb"></div></section>`}
+function seRules(t,need,es){t=t.trim();const sents=t.split(/(?<=[.!?])\s+/).filter(Boolean),R=[],W=w=>new RegExp('(^|[^\\p{L}])'+w+'($|[^\\p{L}])','iu');
+ R.push([sents.length&&sents.every(s=>/^[¿¡"“]*\p{Lu}/u.test(s)),es?'Empieza con mayúscula · Starts with a capital':'Starts with a capital letter']);
+ R.push([/[.!?]$/.test(t),es?'Termina con . ? o ! · Ends with . ? or !':'Ends with . ? or !']);
+ R.push([t.split(/\s+/).length>=(es?3:4),es?'Al menos 3 palabras · At least 3 words':'At least 4 words']);
+ if(!es&&/(^|\s)i(\s|'|’|$)/.test(t))R.push([false,'Write “I” as a capital']);
+ if(es&&/\?$/.test(t)&&!/¿/.test(t))R.push([false,'Falta ¿ al principio · Add ¿ at the start']);
+ if(es&&/!$/.test(t)&&!/¡/.test(t))R.push([false,'Falta ¡ al principio · Add ¡ at the start']);
+ need.forEach(w=>{if(w==='?')R.push([/\?$/.test(t),'Ends with a question mark ?']);else if(w==='¿?')R.push([/^¿/.test(t)&&/\?$/.test(t),'¿ … ? – pregunta con dos signos · question with both marks']);else if(w===',')R.push([t.includes(','),es?'Usa comas en la lista · Uses commas':'Uses commas in the list']);else if(w===' and ')R.push([/\sand\s/i.test(t),'Uses “and” before the last thing']);else if(es&&w==='y')R.push([W('y').test(t),'Usa “y” antes de la última · Uses “y” before the last thing']);else R.push([W(w).test(t),(es?'Usa':'Uses')+' “'+w[0].toUpperCase()+w.slice(1)+'”'])});
  return R}
-function seGood(why){if(!SP.miss){SP.right++;addStar('english')}yay();$('sefb').innerHTML=`<p style="text-align:center;font-weight:800;color:var(--ok);font-size:20px">${pick(['Brilliant!','Super sentence!','Well done!','Amazing!'])} ⭐</p>${why?`<p class="sub" style="text-align:center">${esc(why)}</p>`:''}`;SP.lock=1;setTimeout(()=>{SP.lock=0;SP.k++;SP.miss=false;seDraw()},why?1900:1300)}
-function seBad(msg){boo();SP.miss=true;$('sefb').innerHTML=`<p class="sub" style="text-align:center">💡 ${msg}</p>`}
+function seGood(why){if(!SP.miss){SP.right++;addStar(SP.es?'spanish':'english')}yay();$('sefb').innerHTML=`<p style="text-align:center;font-weight:800;color:var(--ok);font-size:20px">${SP.es?pick(['¡Muy bien!','¡Genial!','¡Fantástico!','¡Bravo!']):pick(['Brilliant!','Super sentence!','Well done!','Amazing!'])} ⭐</p>${why?`<p class="sub" style="text-align:center">${esc(why)}</p>`:''}`;SP.lock=1;setTimeout(()=>{SP.lock=0;SP.k++;SP.miss=false;seDraw()},why?1900:1300)}
+function seBad(msg){boo();SP.miss=true;$('sefb').innerHTML=`<p class="sub" style="text-align:center">💡 ${esc(msg)}</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-se]');if(!b)return;const a=b.dataset.se,it=SP.items&&SP.items[SP.k];
- if(a==='les'){seLesson(+b.dataset.i);return}if(a==='next'){SP.p++;sePage();return}if(a==='prev'){SP.p--;sePage();return}
- if(a==='say'){const pg=SEN[SP.i][3][SP.p];say(pg[1]+' For example: '+pg[2]);return}if(a==='prac'){sePrac();return}
+ if(a==='les'){seLesson(+b.dataset.i,!!b.dataset.es);return}if(a==='next'){SP.p++;sePage();return}if(a==='prev'){SP.p--;sePage();return}
+ if(a==='say'){seSayPage();return}if(a==='prac'){sePrac();return}
  if(SP.lock||!it)return;
- if(a==='mc'){const o=it.opts[+b.dataset.i];if(o===it.a){b.classList.add('right');seGood(it.why)}else{b.classList.add('wrong');seBad(it.why||'Try again!')}return}
+ if(a==='qsay'){say(it.q.replace(/_+/g,'…'),LG());return}
+ if(a==='mc'){const o=it.opts[+b.dataset.i];if(o===it.a){b.classList.add('right');seGood(it.why)}else{b.classList.add('wrong');seBad(it.why||ST_('Try again!','¡Inténtalo otra vez!'))}return}
  if(a==='pk'){it.pick.push(+b.dataset.j);seDraw();return}if(a==='unp'){it.pick.splice(+b.dataset.j,1);seDraw();return}
- if(a==='buchk'){const s=it.pick.map(p=>it.w[p].x).join(' ');if(s===it.s){say(it.s);seGood('')}else{seBad('Not quite – which word should come first? Who is it about?');it.pick=[];setTimeout(seDraw,1400)}return}
- if(a==='wsay'){const t=$('sewr').value.trim();if(t)say(t);return}
- if(a==='wchk'){const t=$('sewr').value.trim();it.txt=t;if(!t){toast('Write your sentence first ✏️');return}const R=seRules(t,it.need),ok=R.every(r=>r[0]);
-  if(ok){say(t);st.sentW=st.sentW||[];st.sentW.unshift({d:today(),t});st.sentW=st.sentW.slice(0,100);save();seGood('')}else{boo();SP.miss=true;$('sefb').innerHTML=`<div style="margin-top:10px">${R.map(r=>`<p style="margin:4px 0;font-weight:700;color:${r[0]?'var(--ok)':'#dc2626'}">${r[0]?'✅':'❌'} ${esc(r[1])}</p>`).join('')}</div><p class="sub">Fix the ❌ and press Check again.</p>`}}});
+ if(a==='buchk'){const s=it.pick.map(p=>it.w[p].x).join(' ');if(s===it.s){say(it.s,LG());seGood('')}else{seBad(ST_('Not quite – which word should come first? Who is it about?','Casi – ¿qué palabra va primero? · Which word comes first?'));it.pick=[];setTimeout(seDraw,1400)}return}
+ if(a==='ch'){const x=$('sewr'),p=x.selectionStart??x.value.length;x.value=x.value.slice(0,p)+b.dataset.c+x.value.slice(x.selectionEnd??p);x.focus();x.selectionStart=x.selectionEnd=p+1;it.txt=x.value;return}
+ if(a==='wsay'){const t=$('sewr').value.trim();if(t)say(t,LG());return}
+ if(a==='wchk'){const t=$('sewr').value.trim();it.txt=t;if(!t){toast(ST_('Write your sentence first ✏️','Escribe tu frase primero ✏️'));return}const R=seRules(t,it.need,SP.es),ok=R.every(r=>r[0]);
+  if(ok){say(t,LG());st.sentW=st.sentW||[];st.sentW.unshift({d:today(),t,es:SP.es?1:0});st.sentW=st.sentW.slice(0,100);save();seGood('')}else{boo();SP.miss=true;$('sefb').innerHTML=`<div style="margin-top:10px">${R.map(r=>`<p style="margin:4px 0;font-weight:700;color:${r[0]?'var(--ok)':'#dc2626'}">${r[0]?'✅':'❌'} ${esc(r[1])}</p>`).join('')}</div><p class="sub">${ST_('Fix the ❌ and press Check again.','Arregla las ❌ y pulsa Comprobar. · Fix the ❌ and check again.')}</p>`}}});
 {const _en=VIEWS.english;VIEWS.english=()=>{_en();const c=document.querySelector('#v section');if(c&&!document.querySelector('#v [data-go="sentence"]'))c.insertAdjacentHTML('beforebegin',`<button type="button" class="tile" style="background:#4f46e5;width:100%;min-height:90px;margin-bottom:10px" data-go="sentence"><span>🏫</span>Sentence School<small>${SEN.filter(l=>st.sent[l[0]]).length}/${SEN.length} lessons – learn to write great sentences</small></button>`)}}
+{const _es=VIEWS.spanish;VIEWS.spanish=()=>{_es();const c=document.querySelector('#v section');st.sentEs=st.sentEs||{};if(c&&!document.querySelector('#v [data-go="frases"]'))c.insertAdjacentHTML('beforebegin',`<button type="button" class="tile" style="background:#ea580c;width:100%;min-height:90px;margin-bottom:10px" data-go="frases"><span>🇪🇸</span>Escuela de frases<small>${SENES.filter(l=>st.sentEs[l[0]]).length}/${SENES.length} – learn to write sentences in Spanish</small></button>`)}}
 /* ===== START ===== */
 if(!st.setup){$('v').innerHTML='';const y=st.year;$('v').innerHTML=`<section class="card" style="text-align:center"><div class="big" style="font-size:70px">🎓</div><h2>Welcome to Hit Study Academy!</h2><p class="sub">Grown-up: which school year is he in? (You can change this later.)</p><div class="grid">${YEARS.map((n,i)=>`<button type="button" class="opt" data-setup="${i}">${n}</button>`).join('')}</div></section>`;
  document.addEventListener('click',function f(e){const b=e.target.closest('[data-setup]');if(!b)return;st.year=+b.dataset.setup;st.setup=1;save();document.removeEventListener('click',f);say('Welcome to Hit Study Academy, '+st.name+'!');render()});hdr();$('nav').innerHTML=''}
