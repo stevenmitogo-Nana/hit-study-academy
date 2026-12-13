@@ -913,6 +913,242 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!
  if(a==='les')socLesson(b.dataset.id);else if(a==='next'){SL.p++;socPage()}else if(a==='prev'){SL.p--;socPage()}
  else if(a==='say')say(SL.l[4][SL.p][1]);else if(a==='check')socCheck();else if(a==='game')socGame(b.dataset.g)});
 {const _h=VIEWS.home;VIEWS.home=()=>{_h();const g=[...document.querySelectorAll('#v .grid')].pop();if(g&&!document.querySelector('#v [data-go="social"]'))g.insertAdjacentHTML('beforeend',`<button type="button" class="tile" style="background:#0d9488" data-go="social"><span>🤝</span>Friends & Safety<small>${SOC.filter(l=>socDone(l[0])).length}/${SOC.length} lessons</small></button>`)}}
+/* --- more friend skills: extra lessons, talk practice (role-play), real-life friend missions --- */
+SOC.splice(5,0,
+['names','📛','Remember names & what they like','f',[
+ ['📛','People LOVE hearing their own name. Say it when you greet them: “Hi Sam!”'],
+ ['🧠','Trick to remember a name: say it back straight away. “Nice to meet you, Sam.”'],
+ ['⚽','Remember one thing they like. Next day ask about it: “Sam, did you play football last night?”'],
+ ['💛','This shows you were listening and that you care. It’s one of the fastest ways to make a friend!']],
+ [['A new girl says “I’m Maya.” What is the best reply?',['Nice to meet you, Maya!','OK','What?'],'Nice to meet you, Maya!','Saying her name helps you remember it – and she feels noticed.'],
+  ['Sam told you he loves dinosaurs. What could you say tomorrow?',['Sam, what’s your favourite dinosaur?','Dinosaurs are boring','Nothing'],'Sam, what’s your favourite dinosaur?','Remembering what people like shows you care.']]],
+['pingpong','🏓','Talking ping-pong','f',[
+ ['🏓','A good chat is like ping-pong: they talk, you answer, then YOU send a question back.'],
+ ['❓','Friend: “I went swimming.” You: “Cool! Where did you go swimming?”'],
+ ['🙋','Then share something about you too: “I like swimming as well!”'],
+ ['⚖️','Don’t only talk about yourself, and don’t only ask questions. Take turns – back and forth.'],
+ ['👀','Look at the person, nod and smile so they know you are listening.']],
+ [['Your friend says “I got a puppy!” What is the best ping-pong reply?',['Wow! What’s its name?','I have a cat.','OK.'],'Wow! What’s its name?','Ask a question about what they said – send the ball back!'],
+  ['In a good conversation you should…',['Take turns talking and listening','Talk the whole time','Stay quiet the whole time'],'Take turns talking and listening','Back and forth, like ping-pong.'],
+  ['How can you show you are listening?',['Look at them, nod and smile','Look at the floor','Play with your shoes'],'Look at them, nod and smile','Your face shows you care.']]],
+['sport','🏅','Being a good sport','f',[
+ ['🏅','Kids want to play again with someone who is fun to play with – win or lose.'],
+ ['😊','If you win: say “Good game!” – no showing off.'],
+ ['🤝','If you lose: take a breath and say “Good game, let’s play again!” No sulking or quitting.'],
+ ['📏','Play by the rules and let others have a turn. Don’t be bossy – it’s THEIR game too.'],
+ ['🎉','Cheer for your team-mates when they do well.']],
+ [['You lose a game. What do you do?',['Say “Good game, let’s play again!”','Quit and stomp off','Say they cheated'],'Say “Good game, let’s play again!”','Good sports get invited back.'],
+  ['You join a game. Who decides the rules?',['The children already playing','You','Nobody'],'The children already playing','Join their game first – don’t change it.'],
+  ['Your team-mate scores a goal. You…',['Cheer and say “Great goal!”','Say nothing','Say you could do better'],'Cheer and say “Great goal!”','Cheering makes everyone happy.']]],
+['faces','🙂','Reading faces & feelings','f',[
+ ['🙂','Faces and bodies show how people feel – even without words.'],
+ ['😀','Smiling, looking at you, coming closer = they are happy to talk or play.'],
+ ['😟','Looking away, frowning, turning their body away = they might want space. Try again later.'],
+ ['😢','Someone looks sad? Ask kindly: “Are you OK?” That can start a great friendship.']],
+ [['A boy smiles and waves at you. He probably…',['Wants to be friendly','Is angry','Wants you to go away'],'Wants to be friendly','Smiles and waves mean “hello!”'],
+  ['A girl turns away and looks cross. What could you do?',['Give her some space and try later','Keep poking her','Shout'],'Give her some space and try later','Sometimes people need space.'],
+  ['Someone is crying alone. What could you say?',['Are you OK? Do you want to play?','Ha ha','Nothing'],'Are you OK? Do you want to play?','Kindness starts friendships.']]],
+['clubs','⚽','Where friends happen','f',[
+ ['⚽','Friendships grow when you see the SAME children again and again – at clubs, teams and after-school activities.'],
+ ['🏠','A playdate (one friend comes to play at your house, or you go to theirs) turns a school friend into a good friend.'],
+ ['🎯','Join something you love: football, swimming, chess, coding club, drama… you’ll meet kids who like the same thing!'],
+ ['👨‍👦','Ask Dad: “Can I invite ___ to play?” Grown-ups can help arrange it.']],
+ [['What helps friendships grow most?',['Seeing the same kids again and again','Meeting someone once','Staying home alone'],'Seeing the same kids again and again','Clubs and teams are great for this.'],
+  ['What is a playdate?',['A friend coming to play at your house','A date on a calendar','A type of food'],'A friend coming to play at your house','One-to-one time makes friends closer.']]]);
+/* talk practice: role-play conversations. each step: [friend says, [[reply,good(1/0),feedback]...]] */
+const TALK=[
+['🆕','New kid in class',['👦','Sam'],[
+ ['Hi… I’m new here.',[['Hi! I’m Elijah. What’s your name?',1,'Great – friendly and you asked his name!'],['OK.',0,'Too short – he might think you don’t want to talk.'],['Why are you new?',0,'That could make him feel awkward. Say hi and your name first.']]],
+ ['I’m Sam.',[['Nice to meet you, Sam! Do you like football?',1,'You used his name AND asked what he likes!'],['Cool.',0,'Try asking him a question to keep talking.'],['I’m better at football than everyone.',0,'Showing off doesn’t make friends.']]],
+ ['Yeah, I love football!',[['Me too! Do you want to play with us at break?',1,'Perfect – you found something in common and invited him!'],['I don’t.',0,'Find something you BOTH like.'],['OK bye.',0,'You missed the chance to invite him!']]]]],
+['⚽','Joining a game',['👧','Ava'],[
+ ['(Ava and friends are playing tag.)',[['Watch for a bit, then ask “Can I play too?”',1,'Watching first and asking politely works best.'],['Run in and tag someone.',0,'Barging in can annoy people.'],['Say “This game is boring, let’s play my game.”',0,'Don’t change their game.']]],
+ ['Sure, you can be on it!',[['OK! Ready or not, here I come!',1,'Joining in happily with their rules – great!'],['I don’t want to be on it.',0,'Go with their rules at first.'],['Only if I can make the rules.',0,'Bossy players don’t get invited back.']]]]],
+['😢','Someone is sad',['👦','Leo'],[
+ ['(Leo is sitting on his own looking sad.)',[['Hi Leo, are you OK?',1,'Kind and caring – that’s a real friend.'],['Walk past.',0,'He might really need a friend.'],['Why are you crying, baby?',0,'That’s unkind and could hurt his feelings.']]],
+ ['Nobody wants to play with me.',[['You can play with me! Do you like tag?',1,'You just made his day!'],['That’s sad.',0,'Kind, but you can do more – invite him!'],['Me neither.',0,'Turn it around – invite him to play together!']]]]],
+['🎮','Talking about games',['👧','Zara'],[
+ ['I got a new game at the weekend!',[['Cool! What’s it called?',1,'Ping-pong – you sent a question back!'],['I have loads of games.',0,'Show interest in HER game first.'],['So?',0,'That sounds rude.']]],
+ ['It’s a racing game.',[['I love racing games too! What car do you pick?',1,'You found something in common and kept the chat going!'],['Racing games are rubbish.',0,'Even if you don’t like it, be kind.'],['OK.',0,'Ask another question to keep talking.']]]]],
+['🏆','Losing a game',['👦','Noah'],[
+ ['Yes! I won!',[['Good game, Noah! Let’s play again!',1,'A great sport – everyone will want to play with you.'],['You cheated!',0,'Saying they cheated starts arguments.'],['I’m not playing any more.',0,'Quitting makes the game less fun for everyone.']]]]],
+['🙏','Saying sorry',['👧','Mia'],[
+ ['Hey! You knocked my drawing on the floor!',[['Oh no, I’m sorry Mia! Let me help you pick it up.',1,'A real sorry plus helping fixes it.'],['It wasn’t me.',0,'Be honest – it’s better to say sorry.'],['It was ugly anyway.',0,'That would really hurt her feelings.']]],
+ ['Thanks… it’s OK.',[['Your drawing is really good. What is it?',1,'A kind compliment – now you might be friends!'],['Whatever.',0,'Try to end in a friendly way.'],['Say nothing and walk away.',0,'A kind word helps make up.']]]]]];
+const TK={};
+function tkStart(i){TK.c=TALK[i];TK.s=0;TK.ok=0;TK.miss=false;tab='social';tkDraw()}
+function tkDraw(){const c=TK.c,s=c[3][TK.s];
+ if(!s){const n=c[3].length,ok=TK.ok===n;st.talk=st.talk||{};if(ok&&!st.talk[c[1]]){st.talk[c[1]]=today();addStar('life',3);save()}
+  $('v').innerHTML=`<section class="card" style="text-align:center"><div class="big">${ok?'🌟':'💪'}</div><h2>${ok?'Great talking!':'Good practice!'}</h2><p class="sub">${TK.ok} of ${n} best answers first time.${ok?' +3 bonus ⭐':''}</p><p>Now try it for real at school! 😊</p><button type="button" class="btn pri wide" data-tk2="go" data-i="${TALK.indexOf(c)}">Practise again</button><button type="button" class="btn wide" style="margin-top:8px" data-tk2="menu">More conversations</button></section>`;if(ok){burst('🌟');yay()}return}
+ $('v').innerHTML=`<section class="card"><div class="row sp"><button type="button" class="btn sm" data-tk2="menu">← Back</button><span class="sub">${c[0]} ${esc(c[1])}</span></div>
+ <div style="display:flex;gap:10px;align-items:flex-start;margin:14px 0"><div style="font-size:48px">${c[2][0]}</div><div style="background:#f1f5f9;border-radius:18px;padding:12px 14px;font-size:20px;font-weight:700"><small class="sub">${esc(c[2][1])}</small><br>${esc(s[0])}</div></div>
+ <p class="sub">What would you say or do? 🦁</p><div style="display:grid;gap:10px">${shuf(s[1].map((o,j)=>[o,j])).map(([o,j])=>`<button type="button" class="opt" style="text-align:left;font-size:18px" data-tk2="a" data-j="${j}">${esc(o[0])}</button>`).join('')}</div><div id="tkfb"></div></section>`;
+ if(!/^\(/.test(s[0]))setTimeout(()=>say(s[0]),250)}
+const FMIS=[['👋','Say hi to someone and use their name.'],['❓','Ask a classmate what they like, then ask one more question about it (ping-pong!).'],['💬','Give someone a kind compliment.'],['⚽','Ask “Can I play too?” at break time.'],['🍽️','Sit with someone new at lunch.'],['🙋','Invite someone who is alone to play with you.'],['🧠','Remember something a friend told you and ask about it the next day.'],['🏠','Ask Dad if you can invite a friend round to play.'],['🏅','Say “Good game!” after playing – win or lose.'],['😊','Help someone who needs it (pick something up, share a pencil).']];
+function fmWeek(){const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)}
+function fmList(){const w=fmWeek(),r=+w.replace('-','')%FMIS.length;return[0,1,2].map(k=>FMIS[(r+k*3)%FMIS.length])}
+function friendExtras(){st.fm=st.fm||{};const w=fmWeek(),done=st.fm[w]||{},L=fmList(),tot=Object.values(st.fm).reduce((a,x)=>a+Object.keys(x).length,0);
+ return`<section class="card" style="background:linear-gradient(135deg,#fdf2f8,#fff)"><h3 style="margin-top:0">🎭 Practise talking</h3><p class="sub">Pretend conversations. Pick what you would say – then try it for real!</p>
+ <div class="grid">${TALK.map((c,i)=>`<button type="button" class="tile" style="background:${st.talk&&st.talk[c[1]]?'#16a34a':'#be185d'};min-height:92px" data-tk2="go" data-i="${i}"><span>${c[0]}</span>${esc(c[1])}<small>${st.talk&&st.talk[c[1]]?'✅ done':'try it'}</small></button>`).join('')}</div></section>
+ <section class="card" style="background:linear-gradient(135deg,#ecfeff,#fff)"><h3 style="margin-top:0">🦸 This week’s friend missions</h3><p class="sub">Real-life missions to do at school. Tick when you’ve done it and tell Dad how it went! (${tot} done so far)</p>
+ ${L.map((m,k)=>{const d=done[k];return`<div style="display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px;border-radius:14px;background:${d?'#dcfce7':'#fff'};border:2px solid ${d?'var(--ok)':'var(--line)'}"><span style="font-size:28px">${d?'✅':m[0]}</span><span style="flex:1;font-weight:700">${esc(m[1])}${d&&d.f?' '+d.f:''}</span>${d?'':`<button type="button" class="btn sm pri" data-tk2="fm" data-k="${k}">Done!</button>`}</div>`}).join('')}
+ <div id="fmhow"></div></section>`}
+{const _sv=VIEWS.social;VIEWS.social=()=>{_sv();const s=[...document.querySelectorAll('#v section')];if(s[1])s[1].insertAdjacentHTML('afterend',friendExtras())}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tk2]');if(!b)return;const a=b.dataset.tk2;
+ if(a==='go'){tkStart(+b.dataset.i);return}if(a==='menu'){tab='social';render();return}
+ if(a==='a'){if(TK.lock)return;const o=TK.c[3][TK.s][1][+b.dataset.j];if(o[1]){b.classList.add('right');yay();if(!TK.miss)TK.ok++;$('tkfb').innerHTML=`<p style="text-align:center;font-weight:800;color:var(--ok);font-size:19px">⭐ ${esc(o[2])}</p>`;if(!TK.miss)addStar('life');say(o[0].replace(/^\(|\)$/g,''));TK.lock=1;setTimeout(()=>{TK.lock=0;TK.s++;TK.miss=false;tkDraw()},2200)}else{b.classList.add('wrong');boo();TK.miss=true;$('tkfb').innerHTML=`<p class="sub" style="text-align:center">💡 ${esc(o[2])}</p>`}return}
+ if(a==='fm'){const k=+b.dataset.k,w=fmWeek();st.fm=st.fm||{};st.fm[w]=st.fm[w]||{};st.fm[w][k]={d:today()};addStar('life',5);save();burst('🦸');yay();say('Mission complete! How did it go?');
+  $('fmhow').innerHTML=`<p style="font-weight:800;margin:10px 0 6px">How did it go?</p><div class="row" style="gap:8px">${['😄','🙂','😕'].map(f=>`<button type="button" class="btn" style="font-size:26px" data-tk2="fmf" data-k="${k}" data-f="${f}">${f}</button>`).join('')}</div>`;return}
+ if(a==='fmf'){const w=fmWeek();st.fm[w][+b.dataset.k].f=b.dataset.f;save();toast(b.dataset.f==='😕'?'That’s OK – trying is brave! Try again tomorrow 💪':'Brilliant! Keep going 🌟');render()}});
+/* grown-up tips */
+{const _gw=VIEWS.grown;VIEWS.grown=()=>{_gw();const v=$('v');if(!v.innerHTML.includes('🔢 Maths'))return;const fm=st.fm||{},n=Object.values(fm).reduce((a,x)=>a+Object.keys(x).length,0),hard=Object.values(fm).flatMap(x=>Object.values(x)).filter(x=>x.f==='😕').length;
+ v.insertAdjacentHTML('beforeend',`<section class="card"><h3 style="margin-top:0">🤝 Helping him make friends</h3><p>Friend missions done: <b>${n}</b>${hard?` · found hard: ${hard}`:''}</p>
+ <ul style="padding-left:18px;margin:6px 0"><li><b>Playdates work best:</b> invite one child at a time for 1–2 hours with a planned activity (Lego, football, baking).</li><li><b>Clubs & teams:</b> friendships grow from seeing the same children every week – football, swimming, chess, coding, drama.</li><li><b>Practise at home:</b> role-play saying hi, asking to join in, and losing a game nicely. Use the 🎭 conversations together.</li><li><b>Ask about his day:</b> “Who did you play with? What did they like?” – then help him plan the next step.</li><li><b>Talk to his teacher</b> about who he gets on with and invite that child over.</li></ul></section>`)}}
+/* ===== SENTENCE SCHOOL: teach, then practise (choose, build, write) ===== */
+st.sent=st.sent||{};
+const MC=(q,o,why)=>({t:'mc',q,o,a:o[0],why}),BU=(s,why)=>({t:'bu',s,why}),WR=(q,need,tip)=>({t:'wr',q,need:need||[],tip:tip||''});
+const SEN=[
+['what','✏️','What is a sentence?',[
+ ['💡','A sentence is a group of words that makes sense on its own.','The dog runs.'],
+ ['🔠','Every sentence starts with a CAPITAL letter.','My cat is fluffy.'],
+ ['⏺️','Every sentence ends with a full stop – or a question mark ? or an exclamation mark !','I like football.'],
+ ['🤔','A sentence must make sense. “The big red” is not a sentence – the big red what?','The big red bus stopped.'],
+ ['👀','The word “I” is always a capital letter, even in the middle of a sentence.','Mum and I went shopping.']],
+ [MC('Which one is a sentence?',['The dog barked.','the dog barked','The big dog'],'It has a capital letter, a full stop, and it makes sense.'),
+  MC('What goes at the start of a sentence?',['A capital letter','A full stop','A comma'],'Capital letters start sentences.'),
+  MC('Which one is missing its full stop?',['I like apples','I like apples.','Do you like apples?'],'“I like apples” needs a full stop at the end.'),
+  MC('Which is correct?',['Dad and I played chess.','Dad and i played chess.','dad and I played chess'],'“I” is always a capital, and the sentence starts with a capital.'),
+  BU('The cat is asleep.'),
+  WR('Write a sentence about your favourite food.')]],
+['who','👦','Who + doing word',[
+ ['👦','A sentence needs WHO or WHAT it is about.','Elijah…'],
+ ['🏃','…and what they DO. This is the doing word (a verb).','Elijah jumps.'],
+ ['📋','Doing words: run, eat, play, read, swim, laugh, kick, sing.','Birds fly.'],
+ ['✨','Who + doing word = a sentence! Then you can add more.','My sister reads a book.']],
+ [MC('Which is the doing word in “The fish swims.”?',['swims','fish','The'],'Swimming is what the fish does.'),
+  MC('Who is “The teacher smiled.” about?',['The teacher','smiled','Nobody'],'The teacher is the one smiling.'),
+  MC('Which word is a doing word (verb)?',['kick','table','green'],'You can kick – it is an action.'),
+  BU('My brother plays football.'),
+  WR('Write a sentence about what your friend does at playtime.')]],
+['where','📍','Add where and when',[
+ ['📍','Make sentences better by saying WHERE.','The dog runs in the park.'],
+ ['⏰','Say WHEN it happened.','On Saturday, the dog runs in the park.'],
+ ['📅','When-words: yesterday, today, after school, in the morning, at night, on Monday.','At night, the owl hoots.'],
+ ['❗','If the WHEN part comes first, put a comma after it.','After lunch, we played tag.']],
+ [MC('Which part tells us WHERE? “We ate lunch in the garden.”',['in the garden','We ate','lunch'],'In the garden is the place.'),
+  MC('Which part tells us WHEN? “In the morning, I brush my teeth.”',['In the morning','I brush','my teeth'],'In the morning is the time.'),
+  MC('Which uses the comma correctly?',['After school, I read a book.','After, school I read a book.','After school I, read a book.'],'The comma goes right after the when-part.'),
+  BU('In the morning, I brush my teeth.'),
+  WR('Write a sentence that says WHEN and WHERE you play.',[],'Try: “After school, I play in the garden.”')]],
+['join','🔗','Joining words: and, but, so, because',[
+ ['🔗','Joining words (conjunctions) join two ideas into one longer sentence.','I ran and I jumped.'],
+ ['➕','AND adds more.','I like pizza and I like pasta.'],
+ ['↔️','BUT shows something different.','I wanted to play but it was raining.'],
+ ['➡️','SO tells what happened next.','I was hungry so I ate a banana.'],
+ ['❓','BECAUSE tells WHY.','I am happy because it is my birthday.']],
+ [MC('I wore my coat ___ it was cold.',['because','but','and'],'Because tells why I wore my coat.'),
+  MC('I like apples ___ I don’t like pears.',['but','because','so'],'But shows something different.'),
+  MC('It was late ___ we went to bed.',['so','but','because'],'So tells what happened next.'),
+  MC('I have a cat ___ a dog.',['and','but','because'],'And adds more.'),
+  BU('I smiled because I won the race.'),
+  WR('Write a sentence using the word “because”.',['because'],'Try: “I love Saturdays because…”')]],
+['describe','🎨','Describing words (adjectives)',[
+ ['🎨','Adjectives describe a person, place or thing.','a tall tree'],
+ ['🌈','They tell us size, colour, feelings and more: big, tiny, shiny, fluffy, scary, happy.','a shiny red car'],
+ ['🕷️','Use two adjectives with a comma between them.','a big, hairy spider'],
+ ['🚀','Boring: “The dog ran.” Better: “The fluffy brown dog ran fast!”','The tiny, shy mouse hid.']],
+ [MC('Which word is an adjective? “The green frog jumped.”',['green','frog','jumped'],'Green describes the frog.'),
+  MC('Which sentence is the most interesting?',['The tiny, shy mouse hid under the old chair.','The mouse hid.','Mouse hid chair.'],'Describing words paint a picture.'),
+  MC('Pick the best adjective: “The ___ lion roared.”',['fierce','quickly','roared'],'Fierce describes the lion.'),
+  BU('The huge, scary dragon roared.'),
+  WR('Write a sentence about an animal using two describing words.',[],'Try: “The tall, spotty giraffe…”')]],
+['marks','❓','Questions and exclamations',[
+ ['❓','A question asks something. It ends with a question mark ?','Where is my bag?'],
+ ['🧐','Question words: who, what, where, when, why, how.','Why is the sky blue?'],
+ ['❗','An exclamation shows a strong feeling – surprise, excitement or fear. It ends with !','What a huge cake!'],
+ ['⏺️','A statement just tells you something. It ends with a full stop.','The cake is huge.']],
+ [MC('Which mark goes at the end? “Where do you live_”',['?','!','.'],'It asks something, so it needs a question mark.'),
+  MC('Which mark? “Watch out, a bee_”',['!','?','.'],'It is a warning with strong feeling.'),
+  MC('What kind of sentence is “I have a red bike.”?',['A statement','A question','An exclamation'],'It just tells you something.'),
+  BU('Why is the sky blue?'),
+  WR('Write a question to ask your teacher.',['?'],'Start with who, what, where, when, why or how.')]],
+['lists','📝','Commas in lists',[
+ ['📝','When you list things, put a comma between them.','red, blue, green'],
+ ['➕','Put AND before the last thing. You don’t need a comma before “and”.','I bought apples, bananas and grapes.'],
+ ['🎒','Lists can be things, places or actions.','We ran, jumped and laughed.']],
+ [MC('Which is correct?',['I can see a cat, a dog and a bird.','I can see a cat a dog and a bird.','I can see, a cat, a dog, and, a bird.'],'Commas between the things, “and” before the last one.'),
+  MC('Where does the comma go? “I like milk ___ juice and tea.”',['milk, juice and tea','milk juice, and tea','milk, juice, and, tea'],'Comma after milk, then “and” before tea.'),
+  BU('We need pens, paper and glue.'),
+  WR('Write a list of three things in your school bag.',[',',' and '],'Try: “In my bag there is a book, a pencil and…”')]],
+['past','⏪','Talking about yesterday',[
+ ['⏪','Now: “I play.” Yesterday: “I played.” This is the past tense.','Yesterday I played football.'],
+ ['➕','Many doing words just add -ed: jump → jumped, walk → walked, laugh → laughed.','We walked to school.'],
+ ['⭐','Some are special: go → went, eat → ate, see → saw, run → ran, have → had, swim → swam.','I went to the beach and swam.'],
+ ['⏳','Keep the same time all the way through your sentence.','I jumped and laughed.']],
+ [MC('Yesterday I ___ to the park.',['went','go','goed'],'Go is special: go → went.'),
+  MC('Last night we ___ pizza.',['ate','eat','eated'],'Eat → ate.'),
+  MC('Which is right?',['I jumped and laughed.','I jumped and laugh.','I jump and laughed.'],'Both doing words are in the past.'),
+  MC('On Monday I ___ a rainbow.',['saw','see','seed'],'See → saw.'),
+  BU('Yesterday I saw a rainbow.'),
+  WR('Write a sentence about what you did yesterday.',['yesterday'],'Start with “Yesterday I…”')]],
+['story','📖','Putting sentences together',[
+ ['📖','A story is lots of sentences in order: a beginning, a middle and an end.','First, I woke up.'],
+ ['🔢','Start your sentences in different ways: First, Then, Next, After that, Suddenly, Finally.','Suddenly, the lights went out!'],
+ ['⚡','Mix long and short sentences. A short sentence can be exciting!','Then it stopped.'],
+ ['🔍','Read your work out loud. Does it make sense? Capital letters? Full stops?','Finally, we went home.']],
+ [MC('Which word is good for the END of a story?',['Finally','First','Suddenly'],'Finally tells us it is the end.'),
+  MC('Which sentence comes FIRST?',['First, I woke up.','Then I ate breakfast.','Finally, I went to bed.'],'First starts the story.'),
+  MC('Which word makes something exciting happen?',['Suddenly','Then','Next'],'Suddenly means something surprising happened.'),
+  WR('Write 3 sentences about your day. Use First, Then and Finally.',['first','then','finally'],'First, I… Then I… Finally, I…')]]];
+const SP={};
+VIEWS.sentence=()=>{const n=SEN.filter(l=>st.sent[l[0]]).length;
+ $('v').innerHTML=`<section class="card"><div class="row sp"><h2 style="margin:0">🏫 Sentence School</h2><button type="button" class="btn sm" data-go="english">← Back</button></div><p class="sub">Learn step by step how to write great sentences. ${n}/${SEN.length} lessons done.</p><div class="prog"><i style="width:${n/SEN.length*100}%"></i></div></section>
+ <section class="card">${SEN.map((l,i)=>{const done=st.sent[l[0]],open=i===0||st.sent[SEN[i-1][0]]||done;return`<button type="button" class="opt" style="display:flex;width:100%;align-items:center;gap:10px;margin:6px 0;font-size:17px;text-align:left;${done?'border-color:var(--ok);background:#dcfce7':''}${open?'':';opacity:.45'}" data-se="les" data-i="${i}"><span style="font-size:28px">${done?'✅':open?l[1]:'🔒'}</span><span><b>${i+1}. ${esc(l[2])}</b></span></button>`}).join('')}
+ <p class="sub" style="margin:8px 0 0">Each lesson unlocks the next one. 🔓</p></section>`};
+function seLesson(i){const l=SEN[i];if(i>0&&!st.sent[SEN[i-1][0]]&&!st.sent[l[0]]){toast('🔒 Finish lesson '+i+' first');say('Finish the lesson before this one first');return}SP.i=i;SP.p=0;tab='sentence';sePage()}
+function sePage(){const l=SEN[SP.i],pg=l[3][SP.p],last=SP.p===l[3].length-1;
+ $('v').innerHTML=`<section class="card" style="text-align:center"><div class="row sp"><button type="button" class="btn sm" data-go="sentence">← Back</button><span class="sub">${SP.p+1} / ${l[3].length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${(SP.p+1)/l[3].length*100}%"></i></div>
+ <h2>${l[1]} ${esc(l[2])}</h2><div class="big" style="font-size:76px">${pg[0]}</div><p style="font-size:21px;font-weight:700;line-height:1.45">${esc(pg[1])}</p>
+ <div style="background:#eef2ff;border-radius:16px;padding:14px;font-size:22px;font-weight:800;color:#3730a3;margin:8px 0">“${esc(pg[2])}”</div>
+ <button type="button" class="btn sun" data-se="say">🔊 Read to me</button>
+ <div class="row" style="gap:8px;margin-top:14px">${SP.p?'<button type="button" class="btn" style="flex:1" data-se="prev">← Back</button>':''}<button type="button" class="btn pri" style="flex:2" data-se="${last?'prac':'next'}">${last?'Let’s practise ✏️':'Next →'}</button></div></section>`;
+ setTimeout(()=>say(pg[1]+' For example: '+pg[2]),250)}
+function sePrac(){const l=SEN[SP.i];SP.items=l[4].map(x=>Object.assign({},x,x.t==='mc'?{opts:shuf(x.o)}:x.t==='bu'?{w:seShuf(x.s.split(' ')),pick:[]}:{}));SP.k=0;SP.right=0;SP.miss=false;seDraw()}
+function seShuf(w){let s;do{s=shuf(w)}while(w.length>2&&s.join(' ')===w.join(' '));return s.map((x,i)=>({x,i}))}
+function seDraw(){const it=SP.items[SP.k],n=SP.items.length;
+ if(!it){const l=SEN[SP.i],ok=SP.right>=Math.ceil(n*0.7);if(ok&&!st.sent[l[0]]){st.sent[l[0]]=today();addStar('english',3);save()}
+  $('v').innerHTML=`<section class="card" style="text-align:center"><div class="big">${ok?'🏆':'💪'}</div><h2>${SP.right} out of ${n}!</h2><p class="sub">${ok?'Lesson complete! +3 bonus ⭐'+(SP.i<SEN.length-1?' – the next lesson is unlocked 🔓':' – you finished Sentence School! 🎓'):'Nearly! Read the lesson again and have another go.'}</p>
+  ${ok&&SP.i<SEN.length-1?`<button type="button" class="btn pri wide" data-se="les" data-i="${SP.i+1}">Next lesson →</button>`:`<button type="button" class="btn pri wide" data-se="prac">Try again</button>`}<button type="button" class="btn wide" style="margin-top:8px" data-go="sentence">Back</button></section>`;
+  if(ok){burst('🏆');yay();say(SP.i<SEN.length-1?'Lesson complete! Well done!':'You finished Sentence School! Amazing!')}return}
+ const head=`<section class="card"><div class="row sp"><button type="button" class="btn sm" data-go="sentence">← Back</button><span class="sub">${SP.k+1} / ${n} · ⭐ ${SP.right}</span></div><div class="prog" style="margin:10px 0"><i style="width:${SP.k/n*100}%"></i></div>`;
+ if(it.t==='mc'){$('v').innerHTML=head+`<h2 style="text-align:center">${esc(it.q)}</h2><div style="display:grid;gap:10px">${it.opts.map((o,i)=>`<button type="button" class="opt" data-se="mc" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="sefb"></div></section>`;return}
+ if(it.t==='bu'){$('v').innerHTML=head+`<h2 style="text-align:center">🧩 Build the sentence</h2><p class="sub" style="text-align:center">Tap the words in the right order. Tap a word in your sentence to take it back.</p>
+  <div style="min-height:64px;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${it.pick.map((p,j)=>`<button type="button" class="btn" style="font-size:20px" data-se="unp" data-j="${j}">${esc(it.w[p].x)}</button>`).join('')||'<span class="sub" style="padding:10px">Your sentence goes here…</span>'}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${it.w.map((w,j)=>it.pick.includes(j)?'':`<button type="button" class="opt" style="min-height:50px;padding:8px 14px;font-size:20px" data-se="pk" data-j="${j}">${esc(w.x)}</button>`).join('')}</div>
+  ${it.pick.length===it.w.length?'<button type="button" class="btn pri wide" style="margin-top:12px" data-se="buchk">Check ✓</button>':''}<div id="sefb"></div></section>`;return}
+ $('v').innerHTML=head+`<h2 style="text-align:center">✍️ ${esc(it.q)}</h2>${it.tip?`<p class="sub" style="text-align:center">💡 ${esc(it.tip)}</p>`:''}
+ <textarea id="sewr" rows="4" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:3px solid var(--line)" spellcheck="true" placeholder="Write here…">${esc(it.txt||'')}</textarea>
+ <div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sun" style="flex:1" data-se="wsay">🔊 Read mine</button><button type="button" class="btn pri" style="flex:2" data-se="wchk">Check ✓</button></div><div id="sefb"></div></section>`}
+function seRules(t,need){t=t.trim();const sents=t.split(/(?<=[.!?])\s+/).filter(Boolean),R=[];
+ R.push([sents.length&&sents.every(s=>/^[A-Z]/.test(s)),'Starts with a capital letter']);
+ R.push([/[.!?]$/.test(t),'Ends with . ? or !']);
+ R.push([t.split(/\s+/).length>=4,'At least 4 words']);
+ if(/(^|\s)i(\s|'|’|$)/.test(t))R.push([false,'Write “I” as a capital']);
+ need.forEach(w=>{if(w==='?')R.push([/\?$/.test(t),'Ends with a question mark ?']);else if(w===',')R.push([t.includes(','),'Uses commas in the list']);else if(w===' and ')R.push([/\sand\s/i.test(t),'Uses “and” before the last thing']);else R.push([new RegExp('\\b'+w+'\\b','i').test(t),'Uses “'+w[0].toUpperCase()+w.slice(1)+'”'])});
+ return R}
+function seGood(why){if(!SP.miss){SP.right++;addStar('english')}yay();$('sefb').innerHTML=`<p style="text-align:center;font-weight:800;color:var(--ok);font-size:20px">${pick(['Brilliant!','Super sentence!','Well done!','Amazing!'])} ⭐</p>${why?`<p class="sub" style="text-align:center">${esc(why)}</p>`:''}`;SP.lock=1;setTimeout(()=>{SP.lock=0;SP.k++;SP.miss=false;seDraw()},why?1900:1300)}
+function seBad(msg){boo();SP.miss=true;$('sefb').innerHTML=`<p class="sub" style="text-align:center">💡 ${msg}</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-se]');if(!b)return;const a=b.dataset.se,it=SP.items&&SP.items[SP.k];
+ if(a==='les'){seLesson(+b.dataset.i);return}if(a==='next'){SP.p++;sePage();return}if(a==='prev'){SP.p--;sePage();return}
+ if(a==='say'){const pg=SEN[SP.i][3][SP.p];say(pg[1]+' For example: '+pg[2]);return}if(a==='prac'){sePrac();return}
+ if(SP.lock||!it)return;
+ if(a==='mc'){const o=it.opts[+b.dataset.i];if(o===it.a){b.classList.add('right');seGood(it.why)}else{b.classList.add('wrong');seBad(it.why||'Try again!')}return}
+ if(a==='pk'){it.pick.push(+b.dataset.j);seDraw();return}if(a==='unp'){it.pick.splice(+b.dataset.j,1);seDraw();return}
+ if(a==='buchk'){const s=it.pick.map(p=>it.w[p].x).join(' ');if(s===it.s){say(it.s);seGood('')}else{seBad('Not quite – which word should come first? Who is it about?');it.pick=[];setTimeout(seDraw,1400)}return}
+ if(a==='wsay'){const t=$('sewr').value.trim();if(t)say(t);return}
+ if(a==='wchk'){const t=$('sewr').value.trim();it.txt=t;if(!t){toast('Write your sentence first ✏️');return}const R=seRules(t,it.need),ok=R.every(r=>r[0]);
+  if(ok){say(t);st.sentW=st.sentW||[];st.sentW.unshift({d:today(),t});st.sentW=st.sentW.slice(0,100);save();seGood('')}else{boo();SP.miss=true;$('sefb').innerHTML=`<div style="margin-top:10px">${R.map(r=>`<p style="margin:4px 0;font-weight:700;color:${r[0]?'var(--ok)':'#dc2626'}">${r[0]?'✅':'❌'} ${esc(r[1])}</p>`).join('')}</div><p class="sub">Fix the ❌ and press Check again.</p>`}}});
+{const _en=VIEWS.english;VIEWS.english=()=>{_en();const c=document.querySelector('#v section');if(c&&!document.querySelector('#v [data-go="sentence"]'))c.insertAdjacentHTML('beforebegin',`<button type="button" class="tile" style="background:#4f46e5;width:100%;min-height:90px;margin-bottom:10px" data-go="sentence"><span>🏫</span>Sentence School<small>${SEN.filter(l=>st.sent[l[0]]).length}/${SEN.length} lessons – learn to write great sentences</small></button>`)}}
 /* ===== START ===== */
 if(!st.setup){$('v').innerHTML='';const y=st.year;$('v').innerHTML=`<section class="card" style="text-align:center"><div class="big" style="font-size:70px">🎓</div><h2>Welcome to Hit Study Academy!</h2><p class="sub">Grown-up: which school year is he in? (You can change this later.)</p><div class="grid">${YEARS.map((n,i)=>`<button type="button" class="opt" data-setup="${i}">${n}</button>`).join('')}</div></section>`;
  document.addEventListener('click',function f(e){const b=e.target.closest('[data-setup]');if(!b)return;st.year=+b.dataset.setup;st.setup=1;save();document.removeEventListener('click',f);say('Welcome to Hit Study Academy, '+st.name+'!');render()});hdr();$('nav').innerHTML=''}
